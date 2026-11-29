@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبار القواعد – الوحدة 5 و6</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#667;--pr:#2f6fed;--ok:#1b9a54;--okb:#e3f6ea;--no:#d33;--nob:#fdeaea;--bd:#dde1ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--card:#1c212c;--tx:#e8ebf2;--mu:#99a;--pr:#6b9bff;--okb:#12301f;--nob:#3a1a1a;--bd:#2d3444}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.7;padding:12px}
+.w{max-width:760px;margin:auto}
+h1{font-size:1.35rem;margin:6px 0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:9px 14px}
+button.p,.tabs button.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+label{display:block;margin:8px 0 4px;font-weight:600}
+input[type=number],input[type=text]{font:inherit;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tp{display:flex;flex-wrap:wrap;gap:6px 14px}
+.tp label{font-weight:400;margin:0;display:flex;gap:5px;align-items:center}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.en{direction:ltr;text-align:left}
+.q{font-size:1.25rem;font-weight:700;margin:10px 0;white-space:pre-line}
+.opt{display:block;width:100%;margin:8px 0;padding:12px;font-size:1.1rem}
+.opt.ok{background:var(--okb);border-color:var(--ok)}
+.opt.no{background:var(--nob);border-color:var(--no)}
+.fb{padding:12px;border-radius:10px;margin-top:10px}
+.fb.ok{background:var(--okb)}.fb.no{background:var(--nob)}
+.bar{display:flex;justify-content:space-between;color:var(--mu);font-size:.9rem}
+.turn{background:var(--pr);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;text-align:center}
+.sb{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.sb span{background:var(--bg);border:1px solid var(--bd);border-radius:20px;padding:2px 12px;font-size:.9rem}
+.sb span.cur{border-color:var(--pr);font-weight:700}
+.hide{display:none}
+.rk{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bd);font-size:1.1rem}
+#paper{background:#fff;color:#000;padding:20px;border:1px solid #ccc;border-radius:6px}
+#paper h2{text-align:center;margin:0 0 6px}
+.pl{display:flex;justify-content:space-between;gap:10px;margin:8px 0 14px;border-bottom:2px solid #000;padding-bottom:8px}
+.pq{margin:12px 0;break-inside:avoid}
+.po{display:flex;gap:26px;flex-wrap:wrap;direction:ltr;margin-top:4px;padding-left:22px}
+.key{page-break-before:always;margin-top:24px}
+@media print{body{background:#fff;padding:0}.noprint{display:none!important}#paper{border:0;padding:0}}
+#rv h3{margin:18px 0 8px;color:var(--pr)}.mu{color:var(--mu);font-size:.92rem}.tabs{flex-wrap:wrap}
+.ps{background:var(--bg);border:1px dashed var(--bd);border-radius:10px;padding:10px;margin:8px 0;white-space:pre-line}
+.op{display:flex;gap:8px;align-items:center;padding:8px 10px;margin:4px 0;border:1px solid var(--bd);border-radius:10px;cursor:pointer}
+.sub{position:sticky;bottom:0;background:var(--bg);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rw{display:flex;align-items:center;gap:10px;margin:6px 0}.rw span{width:70px}.rw b{width:40px;text-align:left}
+.bb{flex:1;height:12px;background:var(--bd);border-radius:6px;overflow:hidden}.bb i{display:block;height:100%;background:var(--pr)}
+.big{font-size:2rem;font-weight:800;text-align:center}.vd{padding:12px;border-radius:10px;background:var(--okb);font-weight:700;margin:8px 0}
+.wr{border-color:var(--no)}.wr .x{background:var(--nob);padding:6px 10px;border-radius:8px}.wr .v{background:var(--okb);padding:6px 10px;border-radius:8px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="w">
+<h1 class="noprint">📘 اختبار القواعد – الوحدة 5 و 6</h1>
+<div class="tabs noprint">
+<button id="t1" class="on" onclick="tab(1)">🎮 اختبار تفاعلي (مجموعات)</button>
+<button id="t2" onclick="tab(2)">🖨️ اختبار ورقي</button>
+<button id="t3" onclick="tab(3)">🏅 مسابقة الشعب</button>
+<button id="t4" onclick="tab(4)">📝 مراجعة الشهري</button>
+</div>
+
+<div class="card noprint" id="common">
+<div class="row">
+<div><label>عدد الأسئلة (<span id="avail"></span> متاح)</label><input type="number" id="n" min="1" value="15"></div>
+<div id="teamBox"><label>عدد المجموعات</label><input type="number" id="tn" min="1" max="8" value="2" oninput="mkNames()"></div>
+<div id="titleBox" class="hide"><label>عنوان الاختبار</label><input type="text" id="ttl" value="اختبار اللغة الإنجليزية – القواعد"></div>
+</div>
+<div class="row" id="gameOpt" style="margin-top:10px"><div><label>مدة كل سؤال بالثواني (0 = بدون وقت)</label><input type="number" id="tt" min="0" value="20"></div><div><label>نقاط الإجابة الصحيحة</label><input type="number" id="pt" min="1" value="10"></div><div><label>خصم الخطأ أو انتهاء الوقت</label><input type="number" id="pn" min="0" value="0"></div><div><label>&nbsp;</label><label style="font-weight:400"><input type="checkbox" id="bn" checked> مكافأة السرعة (حتى +50% من النقاط)</label></div></div>
+<label>المواضيع</label>
+<div class="tp" id="topics"></div>
+<div id="namesBox"><label>أسماء المجموعات</label><div class="names" id="names"></div></div>
+<div id="paperOpt" class="hide"><label>أنواع الأسئلة في الورقة</label><div class="tp" id="ptypes"><label><input type="checkbox" value="mcq" checked> اختيار من متعدد</label><label><input type="checkbox" value="tf" checked> صح / خطأ</label><label><input type="checkbox" value="fill" checked> أكمل الفراغ</label><label><input type="checkbox" value="fix" checked> صحّح الخطأ</label><label><input type="checkbox" value="ord" checked> رتّب الكلمات</label><label><input type="checkbox" value="ing" checked> إملاء ing</label></div><label><input type="checkbox" id="key" checked> إضافة صفحة الإجابات (للمعلم) في النهاية</label></div>
+<p><button class="p" id="go" onclick="start()">ابدأ</button></p>
+</div>
+
+<div class="card noprint hide" id="cpanel"><h2 style="margin-top:0">🏅 مسابقة الشعب الخمس</h2>
+<p>لكل شعبة 5 أسئلة بمستويات متدرجة. المستوى نفسه متكافئ في النوع والصعوبة والوقت والنقاط لجميع الشعب، والجولات تدور على الشعب بالترتيب.</p>
+<label>أسماء الشعب</label><div class="names" id="cn"><input type="text" value="الشعبة أ"><input type="text" value="الشعبة ب"><input type="text" value="الشعبة ج"><input type="text" value="الشعبة د"><input type="text" value="الشعبة هـ"></div>
+<div class="row"><div><label>معامل الوقت (1 = عادي، 1.5 = أطول، 0.7 = أسرع)</label><input type="number" id="cf" min="0.3" max="3" step="0.1" value="1"></div><div><label>&nbsp;</label><label style="font-weight:400"><input type="checkbox" id="cb" checked> مكافأة السرعة (حتى +50%)</label></div></div>
+<div style="overflow-x:auto;margin-top:10px"><table style="border-collapse:collapse;width:100%;font-size:.92rem"><tr style="background:var(--bg)"><th>المستوى</th><th>الوقت (ث)</th><th>النقاط</th></tr><tr><td>1 تسخين</td><td>20</td><td>10</td></tr><tr><td>2 اكتشف الخطأ</td><td>30</td><td>15</td></tr><tr><td>3 ألغاز التفكير</td><td>40</td><td>20</td></tr><tr><td>4 الإملاء الذكي</td><td>30</td><td>20</td></tr><tr><td>5 التحدي الأكبر</td><td>60</td><td>30</td></tr></table></div>
+<p><button class="p" onclick="cStart()">ابدأ المسابقة</button></p></div>
+<div id="rv" class="hide noprint">
+
+<div id="rvSetup" class="card">
+<b>اختر النموذج (يمكنك اختيار أكثر من نموذج):</b>
+<div class="tp" id="rvMs">
+<label><input type="checkbox" value="A" checked> النموذج الأول</label>
+<label><input type="checkbox" value="B"> النموذج الثاني</label>
+<label><input type="checkbox" value="C"> النموذج الثالث</label>
+</div>
+<label class="tp"><span><input type="checkbox" id="rvSh" checked> ترتيب الأسئلة عشوائي</span></label>
+<p class="mu">كل نموذج 16 سؤالًا: قراءة، قواعد، مفردات، إملاء (4 أسئلة لكل مهارة). لا يظهر التصحيح إلا بعد أن تضغط «إنهاء وتصحيح»، ثم تعرف أخطاءك وسببها ونصائح للتركيز.</p>
+<button class="p" onclick="rvBegin()">ابدأ المراجعة</button>
+</div>
+
+<div id="rvExam" class="hide"></div>
+<div id="rvRes" class="hide"></div>
+</div>
+<div id="play" class="hide">
+<div class="card">
+<div class="turn" id="turn"></div>
+<div class="sb" id="sb"></div>
+<div class="bar"><span id="cnt"></span><span id="tp"></span></div>
+<div id="tb" class="hide"><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:10px;background:var(--bd);border-radius:6px;overflow:hidden"><div id="tf" style="height:100%;background:var(--pr);width:100%;transition:width 1s linear"></div></div><b id="tl"></b></div></div>
+<div class="q en" id="qq"></div>
+<div id="oo"></div>
+<div id="fb"></div>
+<p><button class="p hide" id="nx" onclick="next()">التالي ◀</button></p>
+</div>
+</div>
+
+<div id="end" class="hide card"></div>
+<div id="paper" class="hide"></div>
+<p class="noprint hide" id="pb"><button class="p" onclick="print()">🖨️ طباعة</button> <button onclick="show('common',1);hideP()">تعديل</button></p>
+</div>
+
+<script>
+const T=["المضارع البسيط – مثبت","النفي (don't / doesn't)","الأسئلة والإجابات القصيرة","الوقت وأدوات الاستفهام","المضارع المستمر","حروف الجر at / in","Like / Want / Favourite","الملابس والتعريف بالنفس","إملاء: إضافة ing للأفعال"];
+const RA="القاعدة: نضيف ing مباشرة بدون أي تغيير.",RE="القاعدة: الفعل ينتهي بحرف e صامت، فنحذف e ثم نضيف ing.",RD="القاعدة: الفعل ينتهي بـ (ساكن + حرف علة + ساكن) في مقطع واحد، فنضاعف الحرف الأخير ثم نضيف ing.";
+const Q=[
+[0,"Ali ___ TV every day.",["watch","watches","watching"],1,"Ali = He (مفرد غائب) في المضارع البسيط، فنضيف es للفعل watch لأنه ينتهي بـ ch → watches. watch خطأ لأنها للجمع/I/You، و watching تحتاج is."],
+[0,"They ___ football on Friday.",["plays","play","playing"],1,"They ضمير جمع فيأخذ الفعل بدون s → play. plays للمفرد فقط، و playing تحتاج are."],
+[0,"She ___ swimming every Saturday.",["go","goes","going"],1,"She مفرد، والفعل go ينتهي بـ o فنضيف es → goes. go للجمع، و going تحتاج is."],
+[0,"My sister ___ my mother.",["help","helps","helping"],1,"My sister = She فنضيف s للفعل → helps. help تستعمل مع I / You / We / They."],
+[0,"We ___ to school at seven.",["comes","come","coming"],1,"We فاعل جمع فلا نضيف s → come. comes للمفرد (He/She)."],
+[0,"Tom ___ his shoes on Wednesday.",["clean","cleans","cleaning"],1,"Tom = He فنضيف s → cleans. clean خطأ مع الفاعل المفرد، و cleaning تحتاج is."],
+[0,"The boys ___ books.",["reads","read","reading"],1,"The boys = They (جمع) فيبقى الفعل على أصله → read بدون s."],
+[1,"He ___ like swimming.",["don't","doesn't","isn't"],1,"مع He / She / Ali نستعمل doesn't للنفي. don't للجمع و I / You، و isn't تستعمل مع is وليس مع الفعل العادي."],
+[1,"I ___ watch TV on Sunday.",["doesn't","don't","not"],1,"مع I نستعمل don't. doesn't للمفرد الغائب، و not وحدها لا تكفي لنفي الفعل العادي."],
+[1,"She doesn't ___ TV.",["watches","watch","watching"],1,"بعد doesn't يرجع الفعل لأصله بدون s → watch، لأن doesn't تحمل علامة المفرد بدلاً عنه."],
+[1,"The girls ___ come to school on Friday.",["doesn't","don't","aren't"],1,"The girls = They (جمع) فنستعمل don't. doesn't للمفرد فقط."],
+[1,"Ali doesn't ___ football.",["plays","play","playing"],1,"بعد doesn't نكتب الفعل الأصلي → play. لا نضيف s ولا ing."],
+[2,"___ you read books?",["Does","Do","Are"],1,"مع you نستعمل Do في سؤال المضارع البسيط. Does مع He/She، و Are لا تستعمل مع الفعل العادي read."],
+[2,"___ Aisha help her mother?",["Do","Does","Is"],1,"Aisha = She (مفرد) فنبدأ السؤال بـ Does. Do للجمع و you / I."],
+[2,"Does he play football? — No, he ___.",["don't","doesn't","isn't"],1,"الإجابة القصيرة تكرر أداة السؤال: Does → No, he doesn't."],
+[2,"Does your brother ___ TV?",["watches","watch","watching"],1,"بعد Does يرجع الفعل للأصل → watch، لأن Does حملت علامة المفرد."],
+[2,"Do they go swimming? — Yes, they ___.",["do","does","are"],0,"السؤال بـ Do فنجيب Yes, they do. does للمفرد، و are لا تناسب هذا السؤال."],
+[3,"___ do you go to bed? — At seven o'clock.",["What","When","Where"],1,"الإجابة عن وقت (seven o'clock) فنسأل بـ When. What للأشياء/الأنشطة، و Where للمكان."],
+[3,"___ do you do after school? — I help my mother.",["When","What","Where"],1,"الإجابة نشاط (help my mother) فنسأل بـ What. When للوقت."],
+[3,"What's the time, please?",["It's ten o'clock.","I'm ten.","He has ten."],0,"للإجابة عن الوقت نقول It's + الساعة + o'clock. I'm ten تعني عمري عشر سنوات."],
+[3,"Ali gets up ___ six.",["on","in","at"],2,"قبل الساعة نستعمل at (at six). on للأيام، و in لا تناسب هنا."],
+[3,"I visit friends ___ Friday.",["every","at","in"],0,"للتكرار نقول every Friday أي كل جمعة. at للساعات، و in لا تستعمل قبل اليوم."],
+[3,"Do you come to school ___ Friday?",["at","on","in"],1,"قبل اسم اليوم نستعمل on (on Friday). at للساعة."],
+[4,"He ___ watching TV now.",["are","is","does"],1,"المضارع المستمر = is/are + ing. مع He نستعمل is. are للجمع، و does لا تستعمل مع ing."],
+[4,"They ___ playing football.",["is","are","do"],1,"مع They (جمع) نستعمل are + ing → They are playing."],
+[4,"What ___ Tom doing?",["are","is","does"],1,"Tom مفرد فنقول What is Tom doing؟ are للجمع."],
+[4,"She is ___ to her father.",["talk","talks","talking"],2,"بعد is نضيف ing للفعل → talking. لا نستعمل الفعل الأصلي أو s مع is."],
+[4,"Where's Ali? He's ___ at the beach.",["swim","swims","swimming"],2,"He's = He is، وبعدها فعل + ing → swimming (نضاعف حرف m)."],
+[4,"What ___ they doing?",["is","are","do"],1,"They جمع فنستعمل are → What are they doing؟"],
+[5,"He's ___ the beach.",["to","at","for","of"],1,"في الدرس: at the beach / at the supermarket / at home، فنستعمل at مع هذه الأماكن."],
+[5,"He's ___ the park.",["to","in","for","of"],1,"في الدرس نقول in the park، فنستعمل in مع الحديقة."],
+[5,"He's ___ home.",["in","at","on"],1,"نقول at home وهو تعبير ثابت."],
+[6,"I like ___ football.",["play","plays","playing"],2,"بعد like في الدرس نستعمل فعل + ing: I like playing football."],
+[6,"I don't like ___ the car.",["wash","washing","washes"],1,"بعد don't like نستعمل ing → washing the car."],
+[6,"Do you want ___ play football?",["to","for","at"],0,"بعد want نستعمل to + فعل أصلي: Do you want to play؟"],
+[6,"What's your ___ colour?",["favourite","like","want"],0,"للسؤال عن الشيء المفضل نقول What's your favourite colour؟"],
+[7,"He ___ a red shirt.",["is wearing","wearing","wear"],0,"للوصف الحالي نستعمل is wearing بمعنى يرتدي. wearing وحدها بدون is ناقصة."],
+[7,"He ___ black shoes.",["has got","is got","have got"],0,"مع He نقول has got بمعنى لديه. have got مع I/You/We/They."],
+[7,"I ___ from England.",["am","is","are"],0,"مع I نستعمل am (I'm from England)."],
+[7,"I ___ three brothers.",["have got","has got","am got"],0,"مع I نقول I have got (I've got) بمعنى لدي. has got للمفرد الغائب."],
+[7,"___ trousers are blue.",["He","His","Him"],1,"نحتاج ضمير ملكية قبل الاسم → His trousers أي بنطاله. He ضمير فاعل."],
+[7,"Choose the correct sentence.",["She doesn't watch TV.","She doesn't watches TV.","She not watch TV."],0,"بعد doesn't يرجع الفعل للأصل بدون s، ولا نستعمل not وحدها مع الفعل العادي."],
+[8,"The -ing form of 'swim' is ___.",["swiming","swimming","swimeing","swimmeing"],1,"swim → swimming. "+RD],
+[8,"The -ing form of 'run' is ___.",["runing","running","runeing","runnning"],1,"run → running. "+RD],
+[8,"The -ing form of 'sit' is ___.",["siting","siteing","sitting","sitteing"],2,"sit → sitting. "+RD],
+[8,"The -ing form of 'get' is ___.",["getting","geting","geteing","gettting"],0,"get → getting. "+RD],
+[8,"The -ing form of 'shop' is ___.",["shoping","shopeing","shopping","shoppping"],2,"shop → shopping (go shopping). "+RD],
+[8,"The -ing form of 'make' is ___.",["makeing","making","makking","makeing"],1,"make → making. "+RE],
+[8,"The -ing form of 'write' is ___.",["writeing","writting","writing","wrriting"],2,"write → writing. "+RE],
+[8,"The -ing form of 'have' is ___.",["haveing","having","havving","haing"],1,"have → having. "+RE],
+[8,"The -ing form of 'come' is ___.",["coming","comeing","comming","comiing"],0,"come → coming. "+RE],
+[8,"The -ing form of 'play' is ___.",["plaing","playing","playying","playeing"],1,"play → playing. الفعل ينتهي بـ y بعد حرف علة فلا نغيّر شيئًا ونضيف ing مباشرة."],
+[8,"The -ing form of 'watch' is ___.",["wachting","watchhing","watching","watcheing"],2,"watch → watching. "+RA],
+[8,"The -ing form of 'read' is ___.",["reading","readding","readeing","redding"],0,"read → reading. "+RA],
+[8,"She is ___ (sit) on the chair now.",["sitting","siting","siteing","sitteing"],0,"is + فعل + ing، وsit ينتهي بـ (ساكن + علة + ساكن) فنضاعف t → sitting."],
+[8,"They are ___ (make) lunch.",["makeing","making","makking","maake"],1,"are + فعل + ing، وmake ينتهي بـ e صامت فنحذفها → making."],
+[8,"He is ___ (run) in the park.",["runing","runeing","running","runnning"],2,"is + فعل + ing، وrun نضاعف فيه n → running."],
+[8,"Ali is ___ (write) his homework.",["writeing","writing","writting","writeting"],1,"is + فعل + ing، وwrite ينتهي بـ e صامت فنحذفها → writing."]
+];
+const X=["is watch","are play","is go","are help","are come","is clean","is read","aren't","isn't","watched","isn't","played","Is","Are","aren't","watched","is","Who","Who","It has ten o'clock.","to","by","by","do","does","do","talked","swam","does",null,null,"to","played","washed","of","love","are wearing","are got","be","is got","Hers","She doesn't to watch TV."];
+Q.forEach((q,i)=>{if(X[i])q[2].push(X[i])});
+const $=id=>document.getElementById(id);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+$('topics').innerHTML=T.map((t,i)=>`<label><input type="checkbox" value="${i}" checked onchange="av()"> ${t}</label>`).join('');
+function sel(){return [...document.querySelectorAll('#topics input:checked')].map(x=>+x.value)}
+function pool(){const s=sel();return Q.filter(q=>s.includes(q[0]))}
+function av(){$('avail').textContent=pool().length}
+av();
+function mkNames(){let n=Math.max(1,Math.min(8,+$('tn').value||1)),old=[...document.querySelectorAll('#names input')].map(x=>x.value);
+$('names').innerHTML=Array.from({length:n},(_,i)=>`<input type="text" value="${old[i]||'المجموعة '+(i+1)}">`).join('')}
+mkNames();
+let mode=1,S;
+function tab(m){mode=m;$('t1').className=m==1?'on':'';$('t2').className=m==2?'on':'';
+['teamBox','namesBox','gameOpt'].forEach(i=>$(i).classList.toggle('hide',m!=1));
+['titleBox','paperOpt'].forEach(i=>$(i).classList.toggle('hide',m!=2));
+$('go').textContent=m==1?'ابدأ الاختبار':'إنشاء الورقة';
+['play','end','paper','pb'].forEach(i=>$(i).classList.add('hide'));$('common').classList.toggle('hide',m>=3);$('t3').className=m==3?'on':'';$('t4').className=m==4?'on':'';show('cpanel',m==3);show('rv',m==4);if(m==4)rvBack()}
+function show(i,v){$(i).classList.toggle('hide',!v)}
+function hideP(){show('paper',0);show('pb',0)}
+function start(){const p=pool();if(!p.length){alert('اختر موضوعًا واحدًا على الأقل');return}
+const n=Math.max(1,Math.min(p.length,+$('n').value||1));$('n').value=n;
+const qs=sh(p).slice(0,n).map(q=>{const idx=sh(q[2].map((_,i)=>i));return{t:q[0],q:q[1],o:idx.map(i=>q[2][i]),a:idx.indexOf(q[3]),e:q[4],c:q[2][q[3]]}});
+mode==1?game(qs):paperGen2(p)}
+const LV=[{n:'المستوى 1 – تسخين ⚡',t:20,p:10},{n:'المستوى 2 – اكتشف الخطأ 🔍',t:30,p:15},{n:'المستوى 3 – ألغاز التفكير 🧠',t:40,p:20},{n:'المستوى 4 – الإملاء الذكي ✍️',t:30,p:20},{n:'المستوى 5 – التحدي الأكبر 🏆',t:60,p:30}];
+const M2='Which sentence has a MISTAKE?',M4='Which sentence is spelled correctly?';
+const CQ=[[
+["Ali ___ to school at seven every day.",["go","goes","going","are go"],1,"every day تدل على عادة يومية → مضارع بسيط، وAli = He فنضيف es لـ go → goes."],
+["Look! The boys ___ football in the park now.",["play","plays","are playing","does playing"],2,"Look! وnow تدلان على ما يحدث الآن → مضارع مستمر: The boys = They → are playing."],
+["My sister ___ watch TV on Friday.",["don't","doesn't","isn't","aren't"],1,"My sister = She (مفرد) فنستعمل doesn't + فعل أصلي. don't للجمع، وisn't / aren't لا تدخلان على الفعل العادي."],
+["___ your brother like swimming?",["Do","Does","Is","Are"],1,"سؤال مضارع بسيط عن مفرد (your brother) → Does، ويرجع الفعل للأصل like."],
+["What ___ they doing at the beach?",["is","do","are","does"],2,"سؤال مضارع مستمر: What + are + they + doing، لأن They جمع."]
+],[
+[M2,["She watches TV every day.","He doesn't plays football.","They are reading a book.","I go to bed at seven."],1,"الخطأ: He doesn't plays — بعد doesn't يرجع الفعل للأصل → He doesn't play football."],
+[M2,["Does he like swimming?","My mother is cooking now.","We goes to school on Saturday.","The girls don't eat rice."],2,"الخطأ: We goes — We ضمير جمع فلا نضيف es → We go to school."],
+[M2,["Tom is eating a banana.","Do your friends play football?","She don't help her mother.","I get up at six."],2,"الخطأ: She don't — مع She نستعمل doesn't → She doesn't help her mother."],
+[M2,["He is talking to his father.","Ali comes to school at nine.","They doesn't watch TV on Sunday.","Do you want to play?"],2,"الخطأ: They doesn't — They جمع فنستعمل don't → They don't watch TV."],
+[M2,["I like playing football.","Does she goes to the park?","We are having lunch now.","He visits friends every Friday."],1,"الخطأ: Does she goes — بعد Does يرجع الفعل للأصل → Does she go to the park?"]
+],[
+["Ali doesn't have a red shirt.\nTom has a blue shirt.\nThe three boys (Ali, Tom, Fuad) have a red, a blue and a white shirt.\nWho has the red shirt?",["Ali","Tom","Fuad","Nobody"],2,"Tom قميصه أزرق، وAli ليس أحمر فيبقى له الأبيض، إذن الأحمر لـ Fuad."],
+["Ali gets up at six.\nTom gets up two hours later.\nTom comes to school one hour after he gets up.\nWhen does Tom come to school?",["at seven","at eight","at nine","at ten"],2,"Tom يستيقظ 6 + 2 = 8، ثم يصل المدرسة بعد ساعة → at nine."],
+["Today is Friday.\nHassan visits friends today.\nHe plays football two days after today.\nOn which day does Hassan play football?",["Saturday","Sunday","Monday","Thursday"],1,"بعد Friday يأتي Saturday ثم Sunday، فيكون يوم Sunday."],
+["Aisha goes to bed at nine.\nHer brother goes to bed three hours before her.\nTheir mother goes to bed one hour after Aisha.\nWhen does the mother go to bed?",["at six","at nine","at ten","at eleven"],2,"الأم تنام بعد عائشة بساعة: 9 + 1 = 10. (وقت نوم الأخ، وهو six، معلومة مشتّتة)."],
+["Aisha says: 'I've got one brother and two sisters.'\nHow many children are in Aisha's family?",["two","three","four","five"],2,"إخوتها 3 (أخ + أختان) ونضيف عائشة نفسها = 4 أطفال."]
+],[
+[M4,["The boy is swiming.","The boy is swimming.","The boy is swimeing.","The boy is swimmming."],1,"swim ينتهي بـ (ساكن + علة + ساكن) فنضاعف m → swimming."],
+[M4,["She is makeing a cake.","She is makking a cake.","She is making a cake.","She is maaking a cake."],2,"make ينتهي بـ e صامت فنحذفها ثم نضيف ing → making."],
+[M4,["He is siting down.","He is sitting down.","He is siteing down.","He is sitteing down."],1,"sit ينتهي بـ (ساكن + علة + ساكن) فنضاعف t → sitting."],
+[M4,["They are comeing now.","They are comming now.","They are comiing now.","They are coming now."],3,"come ينتهي بـ e صامت فنحذفها ثم نضيف ing → coming."],
+[M4,["She is geting up.","She is getting up.","She is geteing up.","She is gettting up."],1,"get ينتهي بـ (ساكن + علة + ساكن) فنضاعف t → getting."]
+],[
+["— ___ does your friend play football?\n— He ___ football every Monday.",["When / plays","What / play","When / play","Who / plays"],0,"الجواب عن وقت (every Monday) فنسأل بـ When، ومع He نضيف s → plays."],
+["— What ___ Anne doing?\n— She ___ a banana.",["is / is eating","does / is eating","is / eat","are / eating"],0,"نقول What is Anne doing والجواب بالمستمر: She is eating. البقية تخلط بين الأزمنة أو تحذف الفعل المساعد."],
+["— ___ your brother come to school on Friday?\n— No, he ___.",["Do / doesn't","Does / doesn't","Does / don't","Is / isn't"],1,"your brother مفرد فنبدأ بـ Does ونجيب No, he doesn't (نكرر أداة السؤال)."],
+["— What do you do after school?\n— I ___ my homework and then I ___ TV.",["do / watch","does / watch","do / watches","doing / watch"],0,"الفاعل I فلا نضيف s في الفعلين: I do … I watch."],
+["— Where's Fuad?\n— He ___ at the supermarket. He ___ rice.",["is / is buying","is / buy","are / is buying","is / buying"],0,"He is at… (مكان) ثم He is buying (مضارع مستمر لأنه يشتري الآن). البقية تحذف is أو تغلط في الفعل المساعد."]
+]];
+function cStart(){const names=[...document.querySelectorAll('#cn input')].map((x,i)=>x.value.trim()||'شعبة '+(i+1));
+const qs=[];for(let L=0;L<5;L++)for(let c=0;c<5;c++){const q=CQ[L][c],idx=sh([0,1,2,3]);qs.push({lb:LV[L].n,q:q[0],o:idx.map(i=>q[1][i]),a:idx.indexOf(q[2]),c:q[1][q[2]],e:q[3],tm:LV[L].t,pt:LV[L].p})}
+S={qs,i:0,names,sc:names.map(()=>0),done:false,tt:0,pt:10,pn:0,bn:$('cb').checked,tf:Math.max(.3,+$('cf').value||1),ct:1};
+show('cpanel',0);show('end',0);show('play',1);render()}
+function game(qs){const names=[...document.querySelectorAll('#names input')].map((x,i)=>x.value.trim()||'المجموعة '+(i+1));
+S={qs,i:0,names,sc:names.map(()=>0),done:false,tt:Math.max(0,+$('tt').value||0),pt:Math.max(1,+$('pt').value||10),pn:Math.max(0,+$('pn').value||0),bn:$('bn').checked};show('common',0);show('end',0);show('play',1);render()}
+function render(){const s=S,q=s.qs[s.i],ti=s.i%s.names.length;
+$('turn').textContent='الدور على: '+s.names[ti];
+$('sb').innerHTML=s.names.map((n,i)=>`<span class="${i==ti?'cur':''}">${n}: ${s.sc[i]}</span>`).join('');
+$('cnt').textContent=`السؤال ${s.i+1} من ${s.qs.length}`;$('tp').textContent=q.lb||T[q.t];
+$('qq').textContent=q.q;$('fb').innerHTML='';show('nx',0);s.done=false;
+$('oo').innerHTML=q.o.map((o,i)=>`<button class="opt en" onclick="ans(${i})">${String.fromCharCode(65+i)}) ${o}</button>`).join('');startTimer()}
+let tm,left=0,TT=0;
+function startTimer(){clearInterval(tm);const q0=S.qs[S.i];TT=q0.tm?Math.max(5,Math.round(q0.tm*S.tf)):S.tt;left=TT;const b=$('tb');if(!TT){b.classList.add('hide');return}b.classList.remove('hide');upd();tm=setInterval(()=>{left--;upd();if(left<=0){clearInterval(tm);ans(-1)}},1000)}
+function upd(){$('tl').textContent='⏱ '+Math.max(left,0);$('tf').style.width=(TT?Math.max(left,0)/TT*100:0)+'%'}
+function ans(i){const s=S;if(s.done)return;s.done=true;clearInterval(tm);const q=s.qs[s.i],b=document.querySelectorAll('#oo .opt'),ok=i==q.a;
+b.forEach((x,j)=>{x.disabled=true;if(j==q.a)x.classList.add('ok')});
+let pts=0;if(ok){pts=(q.pt||s.pt)+(s.bn&&TT?Math.round((q.pt||s.pt)/2*left/TT):0)}else{pts=-s.pn;if(i>=0)b[i].classList.add('no')}s.sc[s.i%s.names.length]+=pts;
+$('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✅ إجابة صحيحة! (+'+pts+' نقطة)':(i<0?'⏰ انتهى الوقت':'❌ إجابة خاطئة')+(pts?' ('+pts+')':'')}</b><br>${ok?'':`${i<0?'':`إجابتك <span class="en" style="display:inline-block">"${q.o[i]}"</span> غير صحيحة، `}والصحيحة: <span class="en" style="display:inline-block"><b>${q.c}</b></span><br>`}<b>الشرح:</b> ${q.e}</div>`;
+$('sb').innerHTML=s.names.map((n,k)=>`<span class="${k==s.i%s.names.length?'cur':''}">${n}: ${s.sc[k]}</span>`).join('');
+$('nx').textContent=s.i==s.qs.length-1?'عرض النتيجة 🏆':'التالي ◀';show('nx',1)}
+function next(){if(S.i>=S.qs.length-1){fin();return}S.i++;render()}
+function fin(){show('play',0);show('end',1);
+const r=S.names.map((n,i)=>[n,S.sc[i]]).sort((a,b)=>b[1]-a[1]);
+$('end').innerHTML=`<h2>🏆 النتيجة النهائية</h2>`+r.map((x,i)=>`<div class="rk"><span>${['🥇','🥈','🥉'][i]||(i+1)+'.'} ${x[0]}</span><b>${x[1]}</b></div>`).join('')+`<p>${S.ct?'<button class="p" onclick="tab(3)">العودة للمسابقة</button>':'<button class="p" onclick="start()">إعادة بأسئلة جديدة</button> <button onclick="tab(1)">الإعدادات</button>'}</p>`}
+const ING=[["swim","swimming",RD],["run","running",RD],["sit","sitting",RD],["get","getting",RD],["shop","shopping",RD],["stop","stopping",RD],["make","making",RE],["write","writing",RE],["have","having",RE],["come","coming",RE],["take","taking",RE],["ride","riding",RE],["play","playing",RA],["watch","watching",RA],["read","reading",RA],["eat","eating",RA],["talk","talking",RA],["help","helping",RA],["wash","washing",RA],["buy","buying",RA]];
+function paperGen2(p){
+const L='abcd',n=Math.max(1,+$('n').value||1),ty=[...document.querySelectorAll('#ptypes input:checked')].map(x=>x.value);
+if(!ty.length){alert('اختر نوع سؤال واحد على الأقل');return}
+const TY={mcq:'اختر الإجابة الصحيحة',tf:'ضع (✓) أمام الجملة الصحيحة و (✗) أمام الجملة الخاطئة',fill:'أكمل الفراغ بالكلمة المناسبة',fix:'الجملة التالية خاطئة، أعد كتابتها صحيحة',ord:'رتّب الكلمات لتكوين جملة صحيحة',ing:'اكتب الفعل مع ing بشكل صحيح (إملاء)'};
+const bl=q=>q[1].includes('___'),nd=q=>!q[1].includes(' — ');
+const fl=(s,x)=>s.replace('___',x).replace(/ \([a-z]+\)/,'');
+const P={mcq:p,tf:p.filter(bl),fill:p.filter(bl),fix:p.filter(q=>bl(q)&&nd(q)),ord:p.filter(q=>bl(q)&&nd(q)&&!q[1].includes('?')&&!q[1].includes('form of')),ing:sel().includes(8)?ING:[]};
+const disp=['mcq','tf','fill','fix','ord','ing'].filter(t=>ty.includes(t));
+const cnt={};disp.forEach((t,i)=>cnt[t]=Math.floor(n/disp.length)+(i<n%disp.length?1:0));
+const used=new Set(),got={};
+['ord','fix','tf','fill','ing','mcq'].filter(t=>cnt[t]).forEach(t=>{got[t]=sh(P[t]).filter(q=>!used.has(q[1])).slice(0,cnt[t]);got[t].forEach(q=>used.add(q[1]))});
+const ar=['الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
+let h='',k='',no=0;
+disp.forEach((t,s)=>{const a=got[t]||[];if(!a.length)return;
+h+=`<h3>السؤال ${ar[s]}: ${TY[t]}</h3>`;k+=`<h3>السؤال ${ar[s]}</h3>`;
+a.forEach(q=>{no++;let body,ans;const b=`<b>${no}.</b> `;
+if(t=='ing'){body=`<div class="en">${b}${q[0]} → ..............................</div>`;ans=q[1]+' — '+q[2]}
+else{const ci=q[3],c=q[2][ci],w=q[2].filter((_,i)=>i!=ci),wr=w[Math.random()*w.length|0];
+if(t=='mcq'){const idx=sh(q[2].map((_,i)=>i));body=`<div class="en">${b}${q[1]}</div><div class="po">${idx.map((i,j)=>`<span>${L[j]}) ${q[2][i]}</span>`).join('')}</div>`;ans=L[idx.indexOf(ci)]+') '+c+' — '+q[4]}
+else if(t=='tf'){const ok=Math.random()<.5;body=`<div class="en">${b}${fl(q[1],ok?c:wr)} &nbsp;&nbsp;( &nbsp;&nbsp;&nbsp; )</div>`;ans=(ok?'✓':'✗ → '+fl(q[1],c))+' — '+q[4]}
+else if(t=='fill'){body=`<div class="en">${b}${q[1].replace('___','................')}</div>`;ans=c+' — '+q[4]}
+else if(t=='fix'){body=`<div class="en">${b}${fl(q[1],wr)}</div><div class="en" style="margin-top:6px">..............................................................</div>`;ans=fl(q[1],c)+' — '+q[4]}
+else{const S=fl(q[1],c),ws=S.split(' ');let x=ws,z=0;do{x=sh(ws)}while(x.join(' ')==S&&++z<6);body=`<div class="en">${b}${x.join(' / ')}</div><div class="en" style="margin-top:6px">..............................................................</div>`;ans=S}}
+h+=`<div class="pq">${body}</div>`;k+=`<div class="pq"><b>${no}.</b> <span class="en" style="display:inline-block">${ans}</span></div>`})});
+h=`<h2>${$('ttl').value}</h2><div class="pl"><span>الاسم: ................................</span><span>الصف: ..........</span><span>الدرجة: ...... / ${no}</span></div>`+h;
+if($('key').checked)h+=`<div class="key"><h2>نموذج الإجابة (للمعلم)</h2>${k}</div>`;
+$('paper').innerHTML=h;show('common',0);show('paper',1);show('pb',1)}
+function paperGen(qs){const L='abcd';
+let h=`<h2>${$('ttl').value}</h2><div class="pl"><span>الاسم: ................................</span><span>الصف: ..........</span><span>الدرجة: ...... / ${qs.length}</span></div><p><b>اختر الإجابة الصحيحة:</b></p>`;
+qs.forEach((q,i)=>{h+=`<div class="pq"><div class="en"><b>${i+1}.</b> ${q.q}</div><div class="po">${q.o.map((o,j)=>`<span>${L[j]}) ${o}</span>`).join('')}</div></div>`});
+if($('key').checked){h+=`<div class="key"><h2>نموذج الإجابة (للمعلم)</h2>`+qs.map((q,i)=>`<div class="pq"><b>${i+1}.</b> <span class="en" style="display:inline-block">${L[q.a]}) ${q.c}</span> — ${q.e}</div>`).join('')+`</div>`}
+$('paper').innerHTML=h;show('common',0);show('paper',1);show('pb',1)}
+const RVSK={R:"القراءة",G:"القواعد",V:"المفردات",S:"الإملاء"};
+const RVTIP={R:"في القراءة: اقرأ النص مرتين، وضع خطًا تحت الأسماء والأرقام والأوقات، وابحث عن الجواب داخل النص ولا تخمّن. انتبه لكلمات مثل later (بعد) و older (أكبر).",
+G:"في القواعد: راجع (s/es) مع He/She، و don't/doesn't، و Do/Does، و is/are + ing للمضارع المستمر. وتذكّر أن الفعل يرجع للأصل بعد do / does / doesn't.",
+V:"في المفردات: راجع الملابس، وأيام الأسبوع، والأرقام one – twelve، وأنشطة ما بعد المدرسة، والأكل والشرب. اكتب كل كلمة مع معناها واختبر نفسك.",
+S:"في الإملاء: راجع قاعدة ing (حذف e الصامتة، ومضاعفة الحرف الأخير)، وأسماء الأيام، وكلمات مثل breakfast, homework, trousers, supermarket. اكتب كل كلمة 3 مرات من الذاكرة."};
+const RVPS={
+ali:"Ali gets up at six. He comes to school at seven. He goes home at one.\nTom gets up at eight. He comes to school at nine. He goes home at four.",
+bp:"Bill: My name is Bill and I'm twelve. I'm from England. I've got three brothers and one sister. I go swimming every Saturday.\nAisha: My name is Aisha and I'm eleven. I'm from Egypt. I've got one brother and two sisters. I help my mother every day.",
+wh:"Hassan: Where's Ali?\nAhmed: He's at the beach. He's swimming.\nFuad: He's in the park. He's playing football.\nNajeeb: He's at the supermarket. He's buying rice.\nSaleh: He's at home. He's watching TV."};
+const RVSP="Choose the correct spelling.";
+const RVD={A:[
+["R","When does Ali get up?",["at six","at seven","at eight","at nine"],0,"النص: Ali gets up at six. أما at eight فهو وقت استيقاظ Tom.","ali"],
+["R","Who comes to school later?",["Ali","Tom","They come together","Nobody"],1,"Tom يصل at nine وAli يصل at seven، فـ Tom هو الأخير.","ali"],
+["R","When does Tom go home?",["at one","at four","at eight","at nine"],1,"النص: Tom … goes home at four. و at one هو وقت عودة Ali.","ali"],
+["R","How many hours after Ali does Tom get up?",["one","two","three","four"],1,"Ali يستيقظ 6 و Tom يستيقظ 8، والفرق ساعتان.","ali"],
+["G","My brother ___ like swimming.",["don't","doesn't","isn't","aren't"],1,"My brother = He فنستعمل doesn't + فعل أصلي. don't للجمع، و isn't / aren't لا تدخل على الفعل العادي."],
+["G","___ they play football on Friday?",["Does","Do","Is","Are"],1,"They جمع في سؤال مضارع بسيط فنستعمل Do. Does للمفرد، و Is / Are لا تناسب الفعل العادي."],
+["G","What ___ Tom doing now?",["are","do","is","does"],2,"سؤال مضارع مستمر (now) مع Tom المفرد: What is Tom doing؟"],
+["G","I like ___ football.",["play","plays","playing","played"],2,"بعد like في الدرس نستعمل فعل + ing: I like playing football."],
+["V","Which word is NOT clothes?",["shirt","skirt","sweater","breakfast"],3,"breakfast وجبة طعام، أما البقية فملابس."],
+["V","I wear ___ on my feet.",["scarf","socks","belt","blouse"],1,"الجوارب socks تُلبس في القدم. scarf وشاح، belt حزام، blouse بلوزة."],
+["V","What's the time? It's ten ___.",["o'clock","clock","hour","time"],0,"للساعة بالضبط نقول: It's ten o'clock."],
+["V","Saturday, Sunday, Monday, ___",["Tuesday","Friday","Thursday","Wednesday"],0,"ترتيب الأيام: بعد Monday يأتي Tuesday."],
+["S",RVSP,["Wensday","Wednesday","Wendsday","Wednsday"],1,"الصحيح Wednesday: تذكّر Wed-nes-day، وفيها d بعد الـ We."],
+["S",RVSP,["swiming","swimming","swimeing","swimmming"],1,"swim ينتهي بـ (ساكن + علة + ساكن) فنضاعف m ثم نضيف ing → swimming."],
+["S",RVSP,["brekfast","breakfast","breakfest","brakefast"],1,"breakfast = break + fast (كسر الصيام)، وتساعدك على الحفظ."],
+["S",RVSP,["homewerk","homework","homewrok","hom work"],1,"homework = home + work ككلمة واحدة."]
+],B:[
+["R","Where is Bill from?",["England","Egypt","Yemen","America"],0,"النص: Bill: I'm from England. أما Egypt فهي بلد Aisha.","bp"],
+["R","How many sisters has Aisha got?",["one","two","three","four"],1,"Aisha: I've got one brother and two sisters. فلديها أختان.","bp"],
+["R","Who is older?",["Aisha","Bill","They are the same age","We don't know"],1,"Bill عمره 12 و Aisha عمرها 11، فـ Bill أكبر.","bp"],
+["R","What does Aisha do every day?",["goes swimming","helps her mother","plays football","watches TV"],1,"النص: I help my mother every day. أما السباحة فهي لـ Bill يوم السبت.","bp"],
+["G","Ali ___ up at six.",["get","gets","getting","is get"],1,"Ali = He فنضيف s للفعل في المضارع البسيط → gets."],
+["G","The girls ___ watch TV on Sunday.",["doesn't","don't","isn't","aren't"],1,"The girls = They (جمع) فنستعمل don't. doesn't للمفرد فقط."],
+["G","She is ___ to her father.",["talk","talks","talking","talked"],2,"بعد is نضيف ing للفعل → talking (مضارع مستمر)."],
+["G","Does she ___ her mother every day?",["help","helps","helping","helped"],0,"بعد Does يرجع الفعل للأصل بدون s → help."],
+["V","Which word is a day?",["Friday","football","breakfast","homework"],0,"Friday يوم الجمعة. البقية رياضة ووجبة وواجب."],
+["V","You wear a ___ round your waist.",["belt","scarf","jacket","dress"],0,"belt هو الحزام الذي يُلبس حول الوسط."],
+["V","Which word is a number?",["twelve","tea","rice","shop"],0,"twelve = اثنا عشر، أما tea و rice و shop فليست أرقامًا."],
+["V","___ is a drink.",["Pepsi","Chicken","Rice","Meat"],0,"Pepsi مشروب، والبقية أطعمة."],
+["S",RVSP,["Thirsday","Thursday","Thurday","Tursday"],1,"الصحيح Thursday: Thurs-day، وفيها حرف u بعد Th."],
+["S",RVSP,["shoping","shopeing","shopping","shoppping"],2,"shop ينتهي بـ (ساكن + علة + ساكن) فنضاعف p → shopping (go shopping)."],
+["S",RVSP,["sweter","sweater","swetter","sweeter"],1,"الصحيح sweater: sweat + er، وليس sweeter التي معناها (أحلى)."],
+["S",RVSP,["trowsers","trouzers","trousers","trousres"],2,"الصحيح trousers وتنتهي بـ ers، وهي دائمًا بصيغة الجمع."]
+],C:[
+["R","Who says Ali is in the park?",["Ahmed","Fuad","Najeeb","Saleh"],1,"Fuad: He's in the park. He's playing football.","wh"],
+["R","What is Ali buying, according to Najeeb?",["rice","meat","chicken","tea"],0,"Najeeb: He's at the supermarket. He's buying rice.","wh"],
+["R","Where does Saleh say Ali is?",["at the beach","in the park","at home","at the supermarket"],2,"Saleh: He's at home. He's watching TV.","wh"],
+["R","What is Ali doing at the beach, according to Ahmed?",["watching TV","swimming","playing football","buying rice"],1,"Ahmed: He's at the beach. He's swimming.","wh"],
+["G","They ___ swimming every Saturday.",["goes","go","going","is go"],1,"They جمع فنستعمل go بدون es. goes للمفرد فقط."],
+["G","He ___ playing football now.",["are","is","do","does"],1,"now تدل على المضارع المستمر، ومع He نستعمل is + ing."],
+["G","___ your friend come to school on Friday?",["Do","Does","Are","Is"],1,"your friend مفرد في سؤال بالمضارع البسيط → Does."],
+["G","I ___ visit friends on Saturday.",["doesn't","don't","isn't","aren't"],1,"الفاعل I فنستعمل don't للنفي."],
+["V","Which word is food?",["rice","shoes","jacket","belt"],0,"rice (أرز) طعام، والبقية ملابس."],
+["V","Which word is NOT a day?",["Sunday","Tuesday","Wednesday","twelve"],3,"twelve رقم (اثنا عشر)، وليست يومًا."],
+["V","Go ___ = buy things from shops.",["shopping","swimming","homework","football"],0,"go shopping تعني الذهاب للتسوق."],
+["V","We listen to ___.",["cassettes","TV","shoes","rice"],0,"نستمع إلى cassettes (أشرطة)، ونشاهد TV."],
+["S",RVSP,["Tuseday","Tuesday","Tuesdey","Tusday"],1,"الصحيح Tuesday: Tues-day."],
+["S",RVSP,["makeing","making","makking","maaking"],1,"make ينتهي بـ e صامتة فنحذفها ثم نضيف ing → making."],
+["S",RVSP,["supermaket","supermarket","supermarkit","suparmarket"],1,"supermarket = super + market (فيها r بعد a في market)."],
+["S",RVSP,["foot ball","futball","football","fotball"],2,"football = foot + ball ككلمة واحدة."]
+]};
+let RVIT=[];
+function rvMk(r){const x=sh([0,1,2,3]);return{s:r[0],q:r[1],o:x.map(i=>r[2][i]),a:x.indexOf(r[3]),e:r[4],p:r[5],r}}
+function rvBegin(rows){
+ if(!rows){const ms=[...document.querySelectorAll('#rvMs input:checked')].map(x=>x.value);if(!ms.length){alert('اختر نموذجًا واحدًا على الأقل');return}rows=ms.flatMap(m=>RVD[m])}
+ RVIT=[];for(const s of'RGVS'){let a=rows.filter(r=>r[0]==s);if(s!='R'&&$('rvSh').checked)a=sh(a);RVIT.push(...a.map(rvMk))}
+ let h='',ps='',cs='';
+ RVIT.forEach((q,i)=>{if(q.s!=cs){cs=q.s;h+=`<h3>${RVSK[cs]}</h3>`;ps=''}
+  if(q.p&&q.p!=ps){ps=q.p;h+=`<div class="ps en">${RVPS[q.p]}</div>`}
+  h+=`<div class="card"><div class="en"><b>${i+1}.</b> ${q.q}</div>`+q.o.map((o,j)=>`<label class="op en"><input type="radio" name="q${i}" value="${j}" onchange="rvCnt()"> ${String.fromCharCode(97+j)}) ${o}</label>`).join('')+`</div>`});
+ h+=`<div class="sub"><span id="rvCt" class="mu"></span><button class="p" onclick="rvFin()">إنهاء وتصحيح ✅</button></div>`;
+ $('rvExam').innerHTML=h;$('rvSetup').classList.add('hide');$('rvRes').classList.add('hide');$('rvExam').classList.remove('hide');rvCnt();window.scrollTo(0,0)}
+function rvCnt(){$('rvCt').textContent=`أجبت عن ${document.querySelectorAll('#rvExam input:checked').length} من ${RVIT.length}`}
+function rvFin(){
+ const an=RVIT.map((q,i)=>{const s=document.querySelector(`input[name="q${i}"]:checked`);return s?+s.value:-1});
+ const u=an.filter(x=>x<0).length;
+ if(u&&!confirm(`لم تجب عن ${u} سؤال، وسيُحسب خاطئًا. هل تريد الإنهاء؟`))return;
+ const st={R:[0,0],G:[0,0],V:[0,0],S:[0,0]},wr=[];
+ RVIT.forEach((q,i)=>{st[q.s][1]++;if(an[i]==q.a)st[q.s][0]++;else wr.push([q,an[i]])});
+ const tot=RVIT.length,ok=tot-wr.length,pc=Math.round(ok/tot*100);
+ const vd=pc>=90?'🌟 ممتاز! أنت جاهز تمامًا للاختبار الشهري.':pc>=75?'✅ أنت جاهز تقريبًا، راجع نقاط الضعف أدناه ثم أعد المحاولة بنموذج آخر.':pc>=50?'⚠️ تحتاج إلى مراجعة قبل الاختبار، ركّز على المهارات الأضعف ثم أعد المحاولة.':'🔴 لست جاهزًا بعد. ابدأ بمراجعة القواعد والمفردات من الكتاب ثم أعد الأسئلة الخاطئة.';
+ const weak=Object.keys(st).filter(k=>st[k][0]/st[k][1]<.75).sort((a,b)=>st[a][0]/st[a][1]-st[b][0]/st[b][1]);
+ let h=`<div class="card"><div class="big">${ok} / ${tot} (${pc}%)</div><div class="vd">${vd}</div>`
+ +Object.keys(st).map(k=>`<div class="rw"><span>${RVSK[k]}</span><div class="bb"><i style="width:${st[k][0]/st[k][1]*100}%"></i></div><b>${st[k][0]}/${st[k][1]}</b></div>`).join('')+`</div>`;
+ h+=`<div class="card"><b>🎯 على ماذا تركّز قبل الاختبار؟</b><br>`+(weak.length?weak.map(k=>`<p>• <b>${RVSK[k]}:</b> ${RVTIP[k]}</p>`).join(''):`<p>جميع مهاراتك فوق 75%. استمر بالمراجعة السريعة وجرّب نموذجًا آخر للتأكد.</p>`)+`</div>`;
+ if(wr.length){h+=`<h3>❌ مراجعة الأخطاء (${wr.length})</h3>`+wr.map(([q,a])=>`<div class="card wr"><div class="mu">${RVSK[q.s]}</div>${q.p?`<div class="ps en">${RVPS[q.p]}</div>`:''}<div class="en"><b>${q.q}</b></div><div class="x en">${a<0?'لم تجب عن هذا السؤال':'إجابتك: '+q.o[a]+' ✗'}</div><div class="v en">الصحيحة: ${q.o[q.a]} ✓</div><p><b>الشرح:</b> ${q.e}</p></div>`).join('')}
+ else h+=`<div class="card">🎉 لا توجد أخطاء! إجاباتك كلها صحيحة.</div>`;
+ h+=`<p>${wr.length?`<button class="p" onclick="rvBegin(RVIT.filter((q,i)=>an_[i]!=q.a).map(q=>q.r))">🔁 أعد الأسئلة الخاطئة فقط</button> `:''}<button onclick="rvBack()">اختيار نموذج جديد</button></p>`;
+ window.an_=an;$('rvRes').innerHTML=h;$('rvExam').classList.add('hide');$('rvRes').classList.remove('hide');window.scrollTo(0,0)}
+function rvBack(){$('rvRes').classList.add('hide');$('rvExam').classList.add('hide');$('rvSetup').classList.remove('hide');window.scrollTo(0,0)}
+
+if(location.hash=="#student"){document.querySelector(".tabs").classList.add("hide");document.querySelector("h1").textContent="📝 مراجعة الاختبار الشهري – الوحدة 5 و 6";tab(4)}
+</script>
+</body>
+</html>
