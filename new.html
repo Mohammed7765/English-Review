@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أنشطة تفاعلية - This is my room</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #15121f;
+    color: #d8c6ff;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+  header {
+    text-align: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #241b3a, #1a1430);
+    border-radius: 18px;
+    border: 1px solid #3a2d5c;
+    margin-bottom: 20px;
+  }
+  header h1 { color: #c9a8ff; font-size: 28px; margin-bottom: 6px; }
+  header p { color: #9b86c4; font-size: 15px; }
+  .room-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 14px;
+    border: 2px solid #3a2d5c;
+    margin-bottom: 20px;
+    background: #1e1830;
+  }
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center; margin-bottom: 20px;
+  }
+  .tab {
+    background: #241b3a; color: #b39ddb;
+    border: 1px solid #3a2d5c; border-radius: 12px;
+    padding: 10px 16px; cursor: pointer; font-size: 14px;
+    transition: 0.2s;
+  }
+  .tab:hover { background: #2f2450; }
+  .tab.active { background: #6a4fb3; color: #fff; border-color: #8a6fd0; }
+  .panel { display: none; animation: fade 0.3s; }
+  .panel.active { display: block; }
+  @keyframes fade { from {opacity:0; transform:translateY(8px);} to {opacity:1;} }
+  .card {
+    background: #1e1830; border: 1px solid #33284f;
+    border-radius: 14px; padding: 18px; margin-bottom: 14px;
+  }
+  .q-text { font-size: 17px; margin-bottom: 12px; color: #e6dbff; }
+  .en { direction: ltr; text-align: left; display: inline-block; }
+  .opts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .opt {
+    background: #2a2145; border: 1px solid #443566; color: #d8c6ff;
+    padding: 10px 18px; border-radius: 10px; cursor: pointer;
+    font-size: 15px; transition: 0.15s;
+  }
+  .opt:hover:not(:disabled) { background: #3a2d5c; transform: translateY(-2px); }
+  .opt.correct { background: #2e7d4f; border-color: #4caf7d; color: #fff; }
+  .opt.wrong { background: #8a2f3f; border-color: #c0556a; color: #fff; }
+  .opt:disabled { cursor: default; opacity: 0.85; }
+  .feedback { margin-top: 10px; font-size: 14px; min-height: 20px; color: #c9a8ff; }
+  .score-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #241b3a; border: 1px solid #3a2d5c; border-radius: 12px;
+    padding: 12px 18px; margin-bottom: 16px; font-size: 15px;
+  }
+  .score-bar b { color: #c9a8ff; }
+  .btn-reset {
+    background: #6a4fb3; color: #fff; border: none; border-radius: 10px;
+    padding: 8px 16px; cursor: pointer; font-size: 14px;
+  }
+  .btn-reset:hover { background: #7d5fc9; }
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .match-col h3 { text-align: center; margin-bottom: 10px; color: #b39ddb; font-size: 15px; }
+  .match-item {
+    background: #2a2145; border: 1px solid #443566; border-radius: 10px;
+    padding: 12px; margin-bottom: 8px; cursor: pointer; text-align: center;
+    font-size: 15px; transition: 0.15s;
+  }
+  .match-item:hover:not(.done) { background: #3a2d5c; }
+  .match-item.selected { border-color: #c9a8ff; background: #3f2f66; }
+  .match-item.done { background: #2e7d4f; border-color: #4caf7d; color: #fff; cursor: default; }
+  .match-item.shake { animation: shake 0.3s; background: #8a2f3f; }
+  @keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-5px);} 75%{transform:translateX(5px);} }
+  footer { text-align: center; color: #6f5d92; font-size: 13px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🏠 This is my room</h1>
+    <p>أنشطة تفاعلية لدرس There is / There are وحروف الجر</p>
+  </header>
+
+  <!-- 🖼️ صورة الغرفة -->
+  <img src="room.png" alt="Jack's Room" class="room-image">
+
+  <div class="tabs">
+    <div class="tab active" data-tab="0">✅ صحيح / خطأ</div>
+    <div class="tab" data-tab="1">🔤 حروف الجر</div>
+    <div class="tab" data-tab="2">📦 There is / are</div>
+    <div class="tab" data-tab="3">👀 الملاحظة</div>
+    <div class="tab" data-tab="4">🔗 المطابقة</div>
+	<div class="tab" data-tab="4"><a href ='index.html'>🔗 رجوع </a></div>
+  </div>
+
+  <div class="score-bar">
+    <span>النقاط: <b id="score">0</b> / <b id="total">0</b></span>
+    <button class="btn-reset" onclick="resetAll()">🔄 إعادة</button>
+  </div>
+
+  <div class="panel active" id="panel0"></div>
+  <div class="panel" id="panel1"></div>
+  <div class="panel" id="panel2"></div>
+  <div class="panel" id="panel3"></div>
+  <div class="panel" id="panel4"></div>
+
+  <footer>صُمّم لمساعدة الطلاب على التعلّم بالمرح 🎓</footer>
+</div>
+
+<script>
+const trueFalse = [
+  {s:"There is a lamp behind the sofa.", a:true},
+  {s:"Jack likes watching TV.", a:false},
+  {s:"There are four cushions on the sofa.", a:true},
+  {s:"The books are under the shelf.", a:false},
+  {s:"There is a football on the floor.", a:true},
+  {s:"Jack likes reading.", a:true},
+  {s:"There are two lamps in the room.", a:false}
+];
+const prep = [
+  {s:"There is a sofa ___ the room.", opts:["in","on","at"], a:0},
+  {s:"There is a lamp ___ the sofa.", opts:["behind","under","in"], a:0},
+  {s:"There are some books ___ the shelf.", opts:["on","in","at"], a:0},
+  {s:"There are cushions ___ the sofa.", opts:["on","next to","under"], a:0},
+  {s:"There are cassettes ___ the stereo.", opts:["next to","behind","in"], a:0}
+];
+const isare = [
+  {s:"___ a TV in the room.", a:"There is"},
+  {s:"___ some books on the shelf.", a:"There are"},
+  {s:"___ a clock on the wall.", a:"There is"},
+  {s:"___ four cushions on the sofa.", a:"There are"},
+  {s:"___ a lamp behind the sofa.", a:"There is"},
+  {s:"___ cassettes next to the stereo.", a:"There are"}
+];
+const observe = [
+  {s:"How many cushions are on the sofa?", opts:["2","3","4"], a:2},
+  {s:"What is on the wall?", opts:["clock","lamp","TV"], a:0},
+  {s:"What colour does Jack like?", opts:["red","blue","green"], a:0},
+  {s:"Where is the football?", opts:["on the floor","on the table"], a:0},
+  {s:"What is next to the stereo?", opts:["cassettes","books"], a:0}
+];
+const matchPairs = [
+  ["room","غرفة"],["sofa","أريكة"],["lamp","مصباح"],["shelf","رف"],
+  ["cushion","وسادة"],["cassette","شريط كاسيت"],["stereo","جهاز صوت"],["clock","ساعة"]
+];
+
+let score = 0, total = 0;
+function updateScore(){ document.getElementById('score').textContent = score; document.getElementById('total').textContent = total; }
+function markCorrect(el){ el.classList.add('correct'); }
+function markWrong(el){ el.classList.add('wrong'); }
+
+function buildTrueFalse(){
+  const p = document.getElementById('panel0'); p.innerHTML='';
+  trueFalse.forEach((q,i)=>{
+    total++;
+    const c=document.createElement('div'); c.className='card';
+    c.innerHTML=`<div class="q-text"><span class="en">${q.s}</span></div>
+      <div class="opts">
+        <button class="opt" data-v="true">True ✅</button>
+        <button class="opt" data-v="false">False ❌</button>
+      </div><div class="feedback"></div>`;
+    c.querySelectorAll('.opt').forEach(b=>{
+      b.onclick=()=>{
+        const ok = (b.dataset.v === String(q.a));
+        c.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+        ok ? (markCorrect(b), score++) : (markWrong(b), c.querySelector(`[data-v="${q.a}"]`) && markCorrect(c.querySelector(`[data-v="${q.a}"]`)));
+        c.querySelector('.feedback').textContent = ok ? 'إجابة صحيحة! 🎉' : 'إجابة خاطئة، صحّحها بالأخضر.';
+        updateScore();
+      };
+    });
+    p.appendChild(c);
+  });
+}
+
+function buildPrep(){
+  const p=document.getElementById('panel1'); p.innerHTML='';
+  prep.forEach(q=>{
+    total++;
+    const c=document.createElement('div'); c.className='card';
+    const parts=q.s.split('___');
+    c.innerHTML=`<div class="q-text"><span class="en">${parts[0]} <b style="color:#c9a8ff">____</b> ${parts[1]}</span></div>
+      <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>
+      <div class="feedback"></div>`;
+    c.querySelectorAll('.opt').forEach(b=>{
+      b.onclick=()=>{
+        const ok = +b.dataset.i === q.a;
+        c.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+        ok ? (markCorrect(b), score++) : (markWrong(b), markCorrect(c.querySelector(`[data-i="${q.a}"]`)));
+        c.querySelector('.feedback').textContent = ok ? 'رائع! 🌟' : 'حاول التذكّر، الإجابة الصحيحة مميّزة.';
+        updateScore();
+      };
+    });
+    p.appendChild(c);
+  });
+}
+
+function buildIsAre(){
+  const p=document.getElementById('panel2'); p.innerHTML='';
+  isare.forEach(q=>{
+    total++;
+    const c=document.createElement('div'); c.className='card';
+    const parts=q.s.split('___');
+    c.innerHTML=`<div class="q-text"><span class="en"><b style="color:#c9a8ff">____</b> ${parts[1]}</span></div>
+      <div class="opts">
+        <button class="opt" data-v="There is">There is</button>
+        <button class="opt" data-v="There are">There are</button>
+      </div><div class="feedback"></div>`;
+    c.querySelectorAll('.opt').forEach(b=>{
+      b.onclick=()=>{
+        const ok = b.dataset.v === q.a;
+        c.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+        ok ? (markCorrect(b), score++) : (markWrong(b), markCorrect(c.querySelector(`[data-v="${q.a}"]`)));
+        c.querySelector('.feedback').textContent = ok ? 'صح! 👏' : 'خطأ، الإجابة الصحيحة بالأخضر.';
+        updateScore();
+      };
+    });
+    p.appendChild(c);
+  });
+}
+
+function buildObserve(){
+  const p=document.getElementById('panel3'); p.innerHTML='';
+  observe.forEach(q=>{
+    total++;
+    const c=document.createElement('div'); c.className='card';
+    c.innerHTML=`<div class="q-text"><span class="en">${q.s}</span></div>
+      <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>
+      <div class="feedback"></div>`;
+    c.querySelectorAll('.opt').forEach(b=>{
+      b.onclick=()=>{
+        const ok = +b.dataset.i === q.a;
+        c.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+        ok ? (markCorrect(b), score++) : (markWrong(b), markCorrect(c.querySelector(`[data-i="${q.a}"]`)));
+        c.querySelector('.feedback').textContent = ok ? 'ممتاز! 🔍' : 'أعد النظر في الصورة.';
+        updateScore();
+      };
+    });
+    p.appendChild(c);
+  });
+}
+
+function buildMatch(){
+  const p=document.getElementById('panel4'); p.innerHTML='';
+  const right = matchPairs.map(x=>x[1]).sort(()=>Math.random()-0.5);
+  const grid=document.createElement('div'); grid.className='card';
+  grid.innerHTML=`<div class="q-text">اضغط على الكلمة الإنجليزية ثم معناها بالعربية 🔗</div>
+    <div class="match-grid">
+      <div class="match-col"><h3>English</h3><div id="colL"></div></div>
+      <div class="match-col"><h3>العربية</h3><div id="colR"></div></div>
+    </div><div class="feedback" id="matchFb"></div>`;
+  p.appendChild(grid);
+  const colL=document.getElementById('colL'), colR=document.getElementById('colR');
+  matchPairs.forEach(x=>{ const d=document.createElement('div'); d.className='match-item'; d.textContent=x[0]; d.dataset.en=x[0]; d.dataset.ar=x[1]; colL.appendChild(d); });
+  right.forEach(ar=>{ const d=document.createElement('div'); d.className='match-item'; d.textContent=ar; d.dataset.ar=ar; colR.appendChild(d); });
+  let selL=null, selR=null, matched=0;
+  const check=()=>{ if(selL&&selR){
+    if(selL.dataset.ar===selR.dataset.ar){ selL.classList.add('done'); selR.classList.add('done'); selL.classList.remove('selected'); selR.classList.remove('selected'); matched++; total++; score++; updateScore();
+      if(matched===matchPairs.length) document.getElementById('matchFb').textContent='أحسنت! أكملت كل المطابقات 🏆';
+    } else { selL.classList.add('shake'); selR.classList.add('shake');
+      setTimeout(()=>{ selL.classList.remove('shake','selected'); selR.classList.remove('shake','selected'); selL=null; selR=null; },400);
+      return; }
+    selL=null; selR=null;
+  }};
+  colL.querySelectorAll('.match-item').forEach(d=> d.onclick=()=>{ if(d.classList.contains('done'))return; selL&&selL.classList.remove('selected'); selL=d; d.classList.add('selected'); check(); });
+  colR.querySelectorAll('.match-item').forEach(d=> d.onclick=()=>{ if(d.classList.contains('done'))return; selR&&selR.classList.remove('selected'); selR=d; d.classList.add('selected'); check(); });
+}
+
+document.querySelectorAll('.tab').forEach(t=> t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById('panel'+t.dataset.tab).classList.add('active');
+});
+
+function resetAll(){ score=0; total=0; updateScore(); buildTrueFalse(); buildPrep(); buildIsAre(); buildObserve(); buildMatch(); }
+
+buildTrueFalse(); buildPrep(); buildIsAre(); buildObserve(); buildMatch(); updateScore();
+</script>
+</body>
+</html>
