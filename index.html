@@ -44,7 +44,7 @@ input[type=number],input[type=text]{font:inherit;padding:7px 10px;border:1px sol
 .po{display:flex;gap:26px;flex-wrap:wrap;direction:ltr;margin-top:4px;padding-left:22px}
 .key{page-break-before:always;margin-top:24px}
 @media print{body{background:#fff;padding:0}.noprint{display:none!important}#paper{border:0;padding:0}}
-#rv h3{margin:18px 0 8px;color:var(--pr)}.mu{color:var(--mu);font-size:.92rem}.tabs{flex-wrap:wrap}
+#rv h3,#cv h3{margin:18px 0 8px;color:var(--pr)}.mu{color:var(--mu);font-size:.92rem}.tabs{flex-wrap:wrap}
 .ps{background:var(--bg);border:1px dashed var(--bd);border-radius:10px;padding:10px;margin:8px 0;white-space:pre-line}
 .op{display:flex;gap:8px;align-items:center;padding:8px 10px;margin:4px 0;border:1px solid var(--bd);border-radius:10px;cursor:pointer}
 .sub{position:sticky;bottom:0;background:var(--bg);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -52,6 +52,16 @@ input[type=number],input[type=text]{font:inherit;padding:7px 10px;border:1px sol
 .bb{flex:1;height:12px;background:var(--bd);border-radius:6px;overflow:hidden}.bb i{display:block;height:100%;background:var(--pr)}
 .big{font-size:2rem;font-weight:800;text-align:center}.vd{padding:12px;border-radius:10px;background:var(--okb);font-weight:700;margin:8px 0}
 .wr{border-color:var(--no)}.wr .x{background:var(--nob);padding:6px 10px;border-radius:8px}.wr .v{background:var(--okb);padding:6px 10px;border-radius:8px;margin-top:6px}
+.ch{margin:3px;padding:6px 12px}.ch:disabled{opacity:.35}
+.ans{min-height:44px;border:2px dashed var(--bd);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:1.1rem}
+.r2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0}.r2 select{font:inherit;padding:6px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);min-width:150px}
+#cv .rw span{width:120px}#cv .tp{margin:6px 0 12px}#cv input[type=checkbox],#rv input[type=checkbox]{width:auto}
+.room-image{width:100%;max-height:380px;object-fit:contain;border-radius:14px;border:2px solid var(--bd);margin-bottom:12px;background:var(--card)}
+.ro{margin:4px;padding:10px 18px;font-size:1.05rem}.ro.ok{background:var(--okb);border-color:var(--ok)}.ro.no{background:var(--nob);border-color:var(--no)}
+.rfb{margin-top:8px}.rfb.fb{padding:10px 12px}
+.rmi{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:8px;cursor:pointer;text-align:center}
+.rmi.sel{border-color:var(--pr);background:var(--bg)}.rmi.dn{background:var(--okb);border-color:var(--ok);cursor:default}.rmi.bad{background:var(--nob);border-color:var(--no)}
+#rmL h4{text-align:center;margin:0 0 8px}#rmL summary{cursor:pointer}
 </style>
 </head>
 <body>
@@ -62,7 +72,8 @@ input[type=number],input[type=text]{font:inherit;padding:7px 10px;border:1px sol
 <button id="t2" onclick="tab(2)">🖨️ اختبار ورقي</button>
 <button id="t3" onclick="tab(3)">🏅 مسابقة الشعب</button>
 <button id="t4" onclick="tab(4)">📝 مراجعة الشهري</button>
- <button ><a  href= 'new.html'>📝 درس there is/ are</a> </button>
+<button id="t6" onclick="tab(6)">🏠 درس الغرفة</button>
+<button id="t5" onclick="tab(5)">🎓 المراجعة الشاملة</button>
 </div>
 
 <div class="card noprint" id="common">
@@ -102,6 +113,51 @@ input[type=number],input[type=text]{font:inherit;padding:7px 10px;border:1px sol
 <div id="rvExam" class="hide"></div>
 <div id="rvRes" class="hide"></div>
 </div>
+<div id="cv" class="hide noprint">
+<div id="cvSetup" class="card">
+<b>المحتوى</b>
+<div class="tp" id="cvU">
+<label><input type="checkbox" value="u" checked> الوحدتان 5 و 6</label>
+<label><input type="checkbox" value="r" checked> درس This is my room (There is / are)</label>
+</div>
+<b>المهارات</b>
+<div class="tp" id="cvS">
+<label><input type="checkbox" value="R" checked> القراءة</label>
+<label><input type="checkbox" value="G" checked> القواعد</label>
+<label><input type="checkbox" value="V" checked> المفردات</label>
+<label><input type="checkbox" value="S" checked> الإملاء</label>
+<label><input type="checkbox" value="L" checked> الاستماع</label>
+</div>
+<b>أساليب الأسئلة</b>
+<div class="tp" id="cvF">
+<label><input type="checkbox" value="mc" checked> اختيار من متعدد</label>
+<label><input type="checkbox" value="tf" checked> صح / خطأ</label>
+<label><input type="checkbox" value="ty" checked> اكتب الإجابة</label>
+<label><input type="checkbox" value="or" checked> رتّب الكلمات</label>
+<label><input type="checkbox" value="mt" checked> المطابقة</label>
+<label><input type="checkbox" value="ls" checked> استماع</label>
+</div>
+<label>عدد الأسئلة</label><input type="number" id="cvN" min="1" max="150" value="40" style="max-width:130px">
+<p class="mu">تتوزع الأسئلة بالتساوي على الأساليب المختارة. لا يظهر التصحيح إلا بعد الضغط على «إنهاء وتصحيح»، ثم تعرف أخطاءك وشرحها ونصائح التركيز. أسئلة الاستماع تحتاج صوت الجهاز.</p>
+<button class="p" onclick="cvBegin()">ابدأ المراجعة الشاملة</button>
+</div>
+<div id="cvExam" class="hide"></div>
+<div id="cvRes" class="hide"></div>
+</div>
+<div id="rmL" class="hide noprint">
+<div class="card" style="text-align:center"><h2 style="margin:0">🏠 This is my room</h2><p class="mu" style="margin:4px 0 0">أنشطة تفاعلية لدرس There is / There are وحروف الجر</p></div>
+<img src="room.png" alt="Jack's Room" class="room-image" onerror="this.remove();document.getElementById('rmDet').open=true">
+<details id="rmDet" class="card"><summary>📖 وصف الغرفة بالنص (يُفتح تلقائيًا إذا لم توجد الصورة room.png بجانب الملف)</summary><div class="ps en" id="rmTxt"></div></details>
+<div class="tabs rtabs">
+<button class="on" onclick="rmTab(0)">✅ صحيح / خطأ</button>
+<button onclick="rmTab(1)">🔤 حروف الجر</button>
+<button onclick="rmTab(2)">📦 There is / are</button>
+<button onclick="rmTab(3)">👀 الملاحظة</button>
+<button onclick="rmTab(4)">🔗 المطابقة</button>
+</div>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center"><span>النقاط: <b id="rmS">0</b> / <b id="rmT">0</b></span><button onclick="rmBuild()">🔄 إعادة</button></div>
+<div id="rp0" class="rp"></div><div id="rp1" class="rp hide"></div><div id="rp2" class="rp hide"></div><div id="rp3" class="rp hide"></div><div id="rp4" class="rp hide"></div>
+</div>
 <div id="play" class="hide">
 <div class="card">
 <div class="turn" id="turn"></div>
@@ -121,7 +177,7 @@ input[type=number],input[type=text]{font:inherit;padding:7px 10px;border:1px sol
 </div>
 
 <script>
-const T=["المضارع البسيط – مثبت","النفي (don't / doesn't)","الأسئلة والإجابات القصيرة","الوقت وأدوات الاستفهام","المضارع المستمر","حروف الجر at / in","Like / Want / Favourite","الملابس والتعريف بالنفس","إملاء: إضافة ing للأفعال"];
+const T=["المضارع البسيط – مثبت","النفي (don't / doesn't)","الأسئلة والإجابات القصيرة","الوقت وأدوات الاستفهام","المضارع المستمر","حروف الجر at / in","Like / Want / Favourite","الملابس والتعريف بالنفس","إملاء: إضافة ing للأفعال","There is / There are","حروف المكان في الغرفة (in/on/behind/next to)"];
 const RA="القاعدة: نضيف ing مباشرة بدون أي تغيير.",RE="القاعدة: الفعل ينتهي بحرف e صامت، فنحذف e ثم نضيف ing.",RD="القاعدة: الفعل ينتهي بـ (ساكن + حرف علة + ساكن) في مقطع واحد، فنضاعف الحرف الأخير ثم نضيف ing.";
 const Q=[
 [0,"Ali ___ TV every day.",["watch","watches","watching"],1,"Ali = He (مفرد غائب) في المضارع البسيط، فنضيف es للفعل watch لأنه ينتهي بـ ch → watches. watch خطأ لأنها للجمع/I/You، و watching تحتاج is."],
@@ -171,7 +227,7 @@ const Q=[
 [8,"The -ing form of 'sit' is ___.",["siting","siteing","sitting","sitteing"],2,"sit → sitting. "+RD],
 [8,"The -ing form of 'get' is ___.",["getting","geting","geteing","gettting"],0,"get → getting. "+RD],
 [8,"The -ing form of 'shop' is ___.",["shoping","shopeing","shopping","shoppping"],2,"shop → shopping (go shopping). "+RD],
-[8,"The -ing form of 'make' is ___.",["makeing","making","makking","makeing"],1,"make → making. "+RE],
+[8,"The -ing form of 'make' is ___.",["makeing","making","makking","maaking"],1,"make → making. "+RE],
 [8,"The -ing form of 'write' is ___.",["writeing","writting","writing","wrriting"],2,"write → writing. "+RE],
 [8,"The -ing form of 'have' is ___.",["haveing","having","havving","haing"],1,"have → having. "+RE],
 [8,"The -ing form of 'come' is ___.",["coming","comeing","comming","comiing"],0,"come → coming. "+RE],
@@ -181,7 +237,20 @@ const Q=[
 [8,"She is ___ (sit) on the chair now.",["sitting","siting","siteing","sitteing"],0,"is + فعل + ing، وsit ينتهي بـ (ساكن + علة + ساكن) فنضاعف t → sitting."],
 [8,"They are ___ (make) lunch.",["makeing","making","makking","maake"],1,"are + فعل + ing، وmake ينتهي بـ e صامت فنحذفها → making."],
 [8,"He is ___ (run) in the park.",["runing","runeing","running","runnning"],2,"is + فعل + ing، وrun نضاعف فيه n → running."],
-[8,"Ali is ___ (write) his homework.",["writeing","writing","writting","writeting"],1,"is + فعل + ing، وwrite ينتهي بـ e صامت فنحذفها → writing."]
+[8,"Ali is ___ (write) his homework.",["writeing","writing","writting","writeting"],1,"is + فعل + ing، وwrite ينتهي بـ e صامت فنحذفها → writing."],
+[9,"___ a TV in the room.",["There is","There are","They are","It are"],0,"a TV مفرد فنستعمل There is للدلالة على وجود شيء واحد."],
+[9,"___ some books on the shelf.",["There is","There are","There am","There be"],1,"books جمع فنستعمل There are."],
+[9,"___ four cushions on the sofa.",["There is","There are","There am","There be"],1,"four cushions جمع فنستعمل There are."],
+[9,"___ a clock on the wall.",["There are","There is","There am","There be"],1,"a clock مفرد فنستعمل There is."],
+[9,"___ cassettes next to the stereo.",["There is","There are","There am","It is"],1,"cassettes جمع فنستعمل There are."],
+[9,"Is there a lamp behind the sofa? — Yes, ___.",["there is","there are","it is","there isn't"],0,"نجيب بتكرار there + is: Yes, there is."],
+[9,"___ two lamps in the room? — No, there aren't.",["Is there","Are there","Is it","Do there"],1,"two lamps جمع فنسأل بـ Are there والجواب No, there aren't."],
+[10,"There is a sofa ___ the room.",["in","on","at","to"],0,"نقول in the room بمعنى داخل الغرفة."],
+[10,"The lamp is ___ the sofa. (خلف)",["behind","under","in","on"],0,"behind = خلف."],
+[10,"The cushions are ___ the sofa. (على)",["on","under","behind","in"],0,"on = على (فوق السطح)."],
+[10,"The cassettes are ___ the stereo. (بجانب)",["next to","behind","in","at"],0,"next to = بجانب."],
+[10,"The football is ___ the floor.",["on","in","at","next"],0,"نقول on the floor أي على الأرض."],
+[10,"The clock is ___ the wall.",["on","in","at","to"],0,"نقول on the wall أي على الجدار."]
 ];
 const X=["is watch","are play","is go","are help","are come","is clean","is read","aren't","isn't","watched","isn't","played","Is","Are","aren't","watched","is","Who","Who","It has ten o'clock.","to","by","by","do","does","do","talked","swam","does",null,null,"to","played","washed","of","love","are wearing","are got","be","is got","Hers","She doesn't to watch TV."];
 Q.forEach((q,i)=>{if(X[i])q[2].push(X[i])});
@@ -200,7 +269,7 @@ function tab(m){mode=m;$('t1').className=m==1?'on':'';$('t2').className=m==2?'on
 ['teamBox','namesBox','gameOpt'].forEach(i=>$(i).classList.toggle('hide',m!=1));
 ['titleBox','paperOpt'].forEach(i=>$(i).classList.toggle('hide',m!=2));
 $('go').textContent=m==1?'ابدأ الاختبار':'إنشاء الورقة';
-['play','end','paper','pb'].forEach(i=>$(i).classList.add('hide'));$('common').classList.toggle('hide',m>=3);$('t3').className=m==3?'on':'';$('t4').className=m==4?'on':'';show('cpanel',m==3);show('rv',m==4);if(m==4)rvBack()}
+['play','end','paper','pb'].forEach(i=>$(i).classList.add('hide'));$('common').classList.toggle('hide',m>=3);$('t3').className=m==3?'on':'';$('t4').className=m==4?'on':'';show('cpanel',m==3);show('rv',m==4);if(m==4)rvBack();$('t5').className=m==5?'on':'';show('cv',m==5);if(m==5)cvBack();$('t6').className=m==6?'on':'';show('rmL',m==6);if(m==6)rmTab(0)}
 function show(i,v){$(i).classList.toggle('hide',!v)}
 function hideP(){show('paper',0);show('pb',0)}
 function start(){const p=pool();if(!p.length){alert('اختر موضوعًا واحدًا على الأقل');return}
@@ -390,7 +459,242 @@ function rvFin(){
  window.an_=an;$('rvRes').innerHTML=h;$('rvExam').classList.add('hide');$('rvRes').classList.remove('hide');window.scrollTo(0,0)}
 function rvBack(){$('rvRes').classList.add('hide');$('rvExam').classList.add('hide');$('rvSetup').classList.remove('hide');window.scrollTo(0,0)}
 
-if(location.hash=="#student"){document.querySelector(".tabs").classList.add("hide");document.querySelector("h1").textContent="📝 مراجعة الاختبار الشهري – الوحدة 5 و 6";tab(4)}
+/* ===== المراجعة الشاملة (كل أساليب الأسئلة) ===== */
+const NW={
+tf:[
+["G","He plays football every Monday.",1,"He مفرد فنضيف s للفعل → plays، والجملة صحيحة."],
+["G","She don't read books.",0,"She مفرد فنستعمل doesn't → She doesn't read books."],
+["G","Does he goes to school?",0,"بعد Does يرجع الفعل للأصل → Does he go to school?"],
+["G","They goes swimming on Friday.",0,"They جمع فلا نضيف es → They go swimming."],
+["G","When does your friend play football?",1,"سؤال صحيح: When + does + فاعل مفرد + فعل أصلي."],
+["G","What is Tom doing?",1,"سؤال مضارع مستمر صحيح: What + is + فاعل مفرد + doing."],
+["G","They is playing football.",0,"They جمع فنستعمل are → They are playing football."],
+["G","I like play football.",0,"بعد like نستعمل ing → I like playing football."],
+["G","The girls don't watch TV on Sunday.",1,"The girls = They فنستعمل don't + الفعل الأصلي، فالجملة صحيحة."],
+["G!","There is four cushions on the sofa.",0,"four cushions جمع فنستعمل There are → There are four cushions."],
+["G!","There are some books on the shelf.",1,"books جمع فنستعمل There are، والجملة صحيحة."],
+["G!","There are a clock on the wall.",0,"a clock مفرد فنستعمل There is → There is a clock on the wall."],
+["V","Socks are clothes.",1,"socks (جوارب) من الملابس."],
+["V","Pepsi is food.",0,"Pepsi مشروب (drink) وليس طعامًا."],
+["V","Wednesday comes after Tuesday.",1,"الترتيب: Monday, Tuesday, Wednesday."],
+["S","The correct spelling is 'swimming'.",1,"swim ينتهي بـ (ساكن + علة + ساكن) فنضاعف m → swimming."],
+["S","The correct spelling is 'comeing'.",0,"come ينتهي بـ e فنحذفها قبل ing → coming."],
+["S","The correct spelling is 'brekfast'.",0,"الصحيح breakfast = break + fast."],
+["R","Tom comes to school at nine.",1,"النص: Tom … comes to school at nine.","ali"],
+["R","Ali goes home at four.",0,"Ali يعود at one، أما at four فهو وقت عودة Tom.","ali"],
+["R","Bill is from Egypt.",0,"Bill من England، أما Egypt فهي بلد Aisha.","bp"],
+["R","Aisha helps her mother every day.",1,"النص: I help my mother every day.","bp"],
+["R","Fuad says Ali is at the beach.",0,"Fuad يقول إن Ali in the park، و Ahmed هو من قال at the beach.","wh"],
+["R!","There are two lamps in the room.",0,"النص: There is a lamp، أي مصباح واحد.","room"],
+["R!","Jack likes watching TV.",0,"النص: Jack likes reading.","room"]
+],
+ty:[
+["G","Ali ___ (get up) at six.",["gets up"],"Ali = He فنضيف s للفعل الأول → gets up."],
+["G","They ___ (not / watch) TV on Friday.",["don't watch","do not watch"],"They جمع فنستعمل don't + فعل أصلي."],
+["G","She ___ (go) shopping every Sunday.",["goes"],"go ينتهي بـ o فنضيف es مع She → goes."],
+["G","Does he ___ (like) swimming?",["like"],"بعد Does يرجع الفعل للأصل → like."],
+["G","Tom is ___ (eat) a banana.",["eating"],"is + فعل + ing → eating."],
+["G","The boys ___ (not / read) books.",["don't read","do not read"],"The boys = They فنستعمل don't read."],
+["G","My sister ___ (help) my mother every day.",["helps"],"My sister = She فنضيف s → helps."],
+["G!","___ a lamp behind the sofa. (There is / There are)",["there is"],"a lamp مفرد → There is."],
+["G!","___ four cushions on the sofa. (There is / There are)",["there are"],"four cushions جمع → There are."],
+["V","Write the English word: حزام",["belt"],"belt = حزام."],
+["V","Write the English word: وشاح",["scarf"],"scarf = وشاح."],
+["V","Write the English word: تنورة",["skirt"],"skirt = تنورة."],
+["V","Write in letters: 12",["twelve"],"12 = twelve."],
+["V!","Write the English word: أريكة",["sofa"],"sofa = أريكة."],
+["V!","Write the English word: مصباح",["lamp"],"lamp = مصباح."],
+["V!","Write the English word: رف",["shelf"],"shelf = رف."],
+["V!","Write the English word: وسادة",["cushion"],"cushion = وسادة."],
+["S","Write the -ing form of: swim",["swimming"],"swim → swimming (نضاعف m). "],
+["S","Write the -ing form of: make",["making"],"make → making (نحذف e)."],
+["S","Write the -ing form of: run",["running"],"run → running (نضاعف n)."],
+["S","Unscramble the word: s a f k b r e a t",["breakfast"],"breakfast = break + fast."],
+["S","Unscramble the word: r s o t u e r s",["trousers"],"trousers: دائمًا بصيغة الجمع وتنتهي بـ ers."],
+["S","Write the day after Tuesday.",["wednesday"],"Tuesday ثم Wednesday."]
+],
+or:[
+["G","My brother watches TV every day.","فاعل + فعل (مع s للمفرد) + المفعول + الزمن."],
+["G","She doesn't help her mother.","النفي: فاعل + doesn't + فعل أصلي + المفعول."],
+["G","Does he play football on Friday?","السؤال: Does + فاعل + فعل أصلي + بقية الجملة."],
+["G","They are playing football in the park.","المستمر: فاعل + are + فعل ing + المكان."],
+["G","What is Tom doing now?","What + is + الفاعل + doing + now؟"],
+["G","I go to bed at seven o'clock.","فاعل + فعل + to bed + at + الساعة."],
+["G","Ali gets up at six.","فاعل + فعل (مع s) + at + الساعة."],
+["G","He is wearing a red shirt.","He + is wearing + اللون + القطعة."],
+["G!","There is a lamp behind the sofa.","There is + اسم مفرد + مكانه."],
+["G!","There are some books on the shelf.","There are + اسم جمع + مكانه."]
+],
+mt:[
+["V","الملابس",[["shirt","قميص"],["skirt","تنورة"],["belt","حزام"],["socks","جوارب"]]],
+["V","بعد المدرسة",[["read books","يقرأ كتبًا"],["watch TV","يشاهد التلفاز"],["go shopping","يتسوق"],["visit friends","يزور الأصدقاء"]]],
+["V","أيام الأسبوع",[["Saturday","السبت"],["Tuesday","الثلاثاء"],["Thursday","الخميس"],["Friday","الجمعة"]]],
+["V","الأرقام",[["three","ثلاثة"],["seven","سبعة"],["eleven","أحد عشر"],["twelve","اثنا عشر"]]],
+["V","كلمات السؤال",[["When","متى"],["Where","أين"],["What","ماذا"],["favourite","المفضل"]]],
+["V!","غرفة جاك",[["sofa","أريكة"],["lamp","مصباح"],["shelf","رف"],["cushion","وسادة"]]],
+["V!","أشياء في الغرفة",[["room","غرفة"],["cassette","شريط كاسيت"],["stereo","جهاز صوت"],["clock","ساعة"]]]
+],
+ls:[
+["L","It's ten o'clock.","Which sentence did you hear?",["It's ten o'clock.","It's two o'clock.","It's seven o'clock.","It's eleven o'clock."],0,"سمعت: It's ten o'clock."],
+["L","Tom comes to school at nine. He goes home at four.","When does Tom go home?",["at nine","at four","at one","at six"],1,"سمعت: He goes home at four."],
+["L","She doesn't like shopping.","Which sentence did you hear?",["She doesn't like shopping.","She don't like shopping.","He doesn't like shopping.","She doesn't like swimming."],0,"سمعت: She doesn't like shopping."],
+["L","They are playing football in the park.","Where are they playing?",["at the beach","in the park","at home","at school"],1,"سمعت: in the park."],
+["L","My name is Bill and I'm twelve.","How old is Bill?",["ten","eleven","twelve","two"],2,"سمعت: I'm twelve."],
+["L","He's at the supermarket. He's buying rice.","What is he buying?",["rice","meat","tea","chicken"],0,"سمعت: He's buying rice."],
+["L","I get up at six and I go to bed at nine.","When does the speaker go to bed?",["at six","at seven","at nine","at eight"],2,"سمعت: I go to bed at nine."],
+["L!","There are four cushions on the sofa.","How many cushions are there?",["two","three","four","five"],2,"سمعت: four cushions."]
+],
+rm:[
+["R!","How many cushions are on the sofa?",["two","three","four","five"],2,"النص: There are four cushions on the sofa.","room"],
+["R!","Where is the lamp?",["behind the sofa","under the sofa","on the shelf","next to the TV"],0,"النص: There is a lamp behind the sofa.","room"],
+["R!","What is on the wall?",["a clock","a lamp","a TV","a football"],0,"النص: There is a clock on the wall.","room"],
+["R!","What does Jack like?",["reading","swimming","shopping","watching TV"],0,"النص: Jack likes reading.","room"],
+["R!","Where is the football?",["on the floor","on the table","on the sofa","behind the lamp"],0,"النص: There is a football on the floor.","room"],
+["R!","What is next to the stereo?",["cassettes","books","cushions","a clock"],0,"النص: There are cassettes next to the stereo.","room"],
+["R!","What is Jack's favourite colour?",["red","blue","green","yellow"],0,"النص: His favourite colour is red.","room"]
+]};
+RVPS.room="This is Jack's room.\nThere is a sofa in the room. There are four cushions on the sofa.\nThere is a lamp behind the sofa. There is a clock on the wall.\nThere is a TV in the room. There are some books on the shelf.\nThere are cassettes next to the stereo. There is a football on the floor.\nJack likes reading. His favourite colour is red.";
+RVTIP.L="في الاستماع: استمع أكثر من مرة، وركّز على الأرقام والأوقات وعلى النهايات (s / doesn't / is / are) لأنها تغيّر المعنى.";
+const CVF={mc:"اختيار من متعدد",tf:"صح أم خطأ",ty:"اكتب الإجابة",or:"رتّب الكلمات",mt:"المطابقة",ls:"استماع"};
+const CVS={R:"القراءة",G:"القواعد",V:"المفردات",S:"الإملاء",L:"الاستماع"};
+const CVH={mc:"اختر الإجابة الصحيحة.",tf:"هل الجملة صحيحة (True) أم خاطئة (False)؟ وفي أسئلة القراءة ارجع إلى النص.",ty:"اكتب الإجابة بالإنجليزية (لا فرق بين الحروف الكبيرة والصغيرة).",or:"اضغط على الكلمات بالترتيب لتكوين جملة صحيحة، واضغط «تراجع» لحذف آخر كلمة.",mt:"اختر المعنى العربي المناسب لكل كلمة.",ls:"اضغط 🔊 للاستماع (يمكنك الإعادة) ثم اختر الإجابة."};
+const CVT={mc:"في الاختيار من متعدد: استبعد الإجابات الخاطئة أولًا، وانتبه للفاعل (مفرد/جمع) وللكلمات الدالة على الزمن (now, every day).",tf:"في صح/خطأ: ابحث عن الخطأ الصغير في الجملة (s ناقصة؟ is/are؟ do/does؟)، وفي أسئلة القراءة ارجع للنص.",ty:"في الكتابة: ركّز على الإملاء وعلى s/es وing، واقرأ الجملة بعد الكتابة للتأكد.",or:"في ترتيب الكلمات: ابدأ بالفاعل ثم الفعل ثم بقية الجملة، وانتبه لأداة السؤال وللنقطة أو علامة الاستفهام في آخر الجملة.",mt:"في المطابقة: راجع كلمات كل درس مع معانيها يوميًا، واختبر نفسك بتغطية المعنى."};
+let CV=[];
+function cvPool(){const P=[];
+ Q.forEach(q=>P.push({k:'mc',s:q[0]==8?'S':'G',rm:q[0]>=9,q:q[1],o:q[2],a:q[3],e:q[4]}));
+ ['A','B','C'].forEach(m=>RVD[m].forEach(r=>P.push({k:'mc',s:r[0],rm:0,q:r[1],o:r[2],a:r[3],e:r[4],p:r[5]})));
+ NW.rm.forEach(r=>P.push({k:'mc',s:r[0][0],rm:1,q:r[1],o:r[2],a:r[3],e:r[4],p:r[5]}));
+ NW.tf.forEach(r=>P.push({k:'tf',s:r[0][0],rm:r[0].length>1,q:r[1],a:r[2],e:r[3],p:r[4]}));
+ NW.ty.forEach(r=>P.push({k:'ty',s:r[0][0],rm:r[0].length>1,q:r[1],a:r[2],e:r[3]}));
+ NW.or.forEach(r=>P.push({k:'or',s:r[0][0],rm:r[0].length>1,q:'',a:r[1],e:r[2]}));
+ NW.mt.forEach(r=>P.push({k:'mt',s:r[0][0],rm:r[0].length>1,q:r[1],pairs:r[2],e:'راجع كلمات الدرس مع معانيها ثم أعد المحاولة.'}));
+ NW.ls.forEach(r=>P.push({k:'ls',s:'L',rm:r[0].length>1,say:r[1],q:r[2],o:r[3],a:r[4],e:r[5]}));
+ return P}
+function cvMk(x){const y={...x};
+ if(x.k=='mc'||x.k=='ls'){const i=sh(x.o.map((_,j)=>j));y.o=i.map(j=>x.o[j]);y.a=i.indexOf(x.a)}
+ if(x.k=='or'){const w=x.a.split(' ');let z=sh(w),t=0;while(z.join(' ')==x.a&&++t<6)z=sh(w);y.w=z;y.st=[]}
+ if(x.k=='mt')y.ar=sh(x.pairs.map(p=>p[1]));
+ return y}
+function cvBegin(){
+ const g=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(x=>x.value);
+ const U=g('cvU'),SS=g('cvS'),FF=g('cvF');
+ const p=cvPool().filter(x=>SS.includes(x.s)&&FF.includes(x.k)&&U.includes(x.rm?'r':'u'));
+ if(!p.length){alert('لا توجد أسئلة بهذه الاختيارات، غيّر المحتوى أو المهارات أو الأساليب');return}
+ const n=Math.max(1,Math.min(150,+$('cvN').value||30)),G={};
+ p.forEach(x=>(G[x.k]=G[x.k]||[]).push(x));for(const k in G)G[k]=sh(G[k]);
+ const raw=[];while(raw.length<n&&Object.keys(G).some(k=>G[k].length))for(const k in G)if(G[k].length&&raw.length<n)raw.push(G[k].pop());
+ cvRun(raw)}
+function cvPass(p){return `<div class="ps en">${p=='room'?'<img src="room.png" alt="" style="max-width:100%;border-radius:10px;display:block;margin-bottom:8px" onerror="this.remove()">':''}${RVPS[p]}</div>`}
+function cvRadio(i,j,o){return `<label class="op en"><input type="radio" name="cq${i}" value="${j}" onchange="cvCnt()"> ${o}</label>`}
+function cvRun(raw){
+ CV=[];for(const k of['mc','tf','ty','or','mt','ls'])CV.push(...raw.filter(x=>x.k==k).sort((a,b)=>(a.p||'').localeCompare(b.p||'')).map(x=>({...cvMk(x),src:x})));
+ let h='',ck='',pp='';
+ CV.forEach((x,i)=>{
+  if(x.k!=ck){ck=x.k;pp='';h+=`<h3>${CVF[ck]}</h3><p class="mu">${CVH[ck]}</p>`}
+  if(x.p&&x.p!=pp){pp=x.p;h+=cvPass(x.p)}
+  h+=`<div class="card"><div class="en" style="white-space:pre-line"><b>${i+1}.</b> ${x.k=='or'?'Put the words in order:':x.q}</div>`;
+  if(x.k=='ls')h+=`<p><button onclick="cvSay(${i})">🔊 استمع</button>${'speechSynthesis' in window?'':' <span class="mu en">'+x.say+'</span>'}</p>`;
+  if(x.k=='mc'||x.k=='ls')h+=x.o.map((o,j)=>cvRadio(i,j,o)).join('');
+  else if(x.k=='tf')h+=cvRadio(i,1,'True ✓')+cvRadio(i,0,'False ✗');
+  else if(x.k=='ty')h+=`<input type="text" class="en" id="ty${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب إجابتك هنا" oninput="cvCnt()">`;
+  else if(x.k=='or')h+=`<div class="ans en" id="oa${i}"></div><div class="en" style="margin:6px 0">${x.w.map((w,j)=>`<button class="ch" id="ow${i}_${j}" onclick="cvPick(${i},${j})">${w}</button>`).join('')}</div><button onclick="cvUndo(${i})">↩ تراجع</button>`;
+  else if(x.k=='mt')h+=x.pairs.map((p,j)=>`<div class="r2"><span class="en">${p[0]}</span><select id="m${i}_${j}" onchange="cvCnt()"><option value="">اختر…</option>${x.ar.map(a=>`<option>${a}</option>`).join('')}</select></div>`).join('');
+  h+='</div>'});
+ h+=`<div class="sub"><span id="cvCt" class="mu"></span><button class="p" onclick="cvFin()">إنهاء وتصحيح ✅</button></div>`;
+ $('cvExam').innerHTML=h;$('cvSetup').classList.add('hide');$('cvRes').classList.add('hide');$('cvExam').classList.remove('hide');cvCnt();window.scrollTo(0,0)}
+function cvSay(i){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(CV[i].say);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function cvOA(i){const x=CV[i];$('oa'+i).textContent=x.st.map(j=>x.w[j]).join(' ');x.w.forEach((_,j)=>$(`ow${i}_${j}`).disabled=x.st.includes(j));cvCnt()}
+function cvPick(i,j){if(CV[i].st.includes(j))return;CV[i].st.push(j);cvOA(i)}
+function cvUndo(i){CV[i].st.pop();cvOA(i)}
+const cvNorm=s=>s.toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/[.!?,]+$/,'').replace(/\s+/g,' ').trim();
+function cvGet(i){const x=CV[i];let sc=0,mine='',right='',an=false;
+ if(x.k=='mc'||x.k=='ls'||x.k=='tf'){const r=document.querySelector(`input[name="cq${i}"]:checked`),v=r?+r.value:-1;an=v>=0;
+  if(x.k=='tf'){right=x.a?'True':'False';mine=an?(v?'True':'False'):'';sc=an&&(!!v==!!x.a)?1:0}
+  else{right=x.o[x.a];mine=an?x.o[v]:'';sc=v==x.a?1:0}}
+ else if(x.k=='ty'){const v=$('ty'+i).value.trim();an=v!=='';mine=v;right=x.a[0];sc=an&&x.a.some(a=>cvNorm(a)==cvNorm(v))?1:0}
+ else if(x.k=='or'){an=x.st.length>0;mine=x.st.map(j=>x.w[j]).join(' ');right=x.a;sc=an&&mine.toLowerCase()==x.a.toLowerCase()?1:0}
+ else{let ok=0;const L=[];x.pairs.forEach((p,j)=>{const s=$(`m${i}_${j}`).value;if(s)an=true;if(s==p[1])ok++;L.push(`${p[0]} ← ${s||'—'} ${s==p[1]?'✓':'✗ (الصحيح: '+p[1]+')'}`)});sc=ok/x.pairs.length;mine=L.join('\n')}
+ return{sc,mine,right,an}}
+function cvCnt(){let n=0;CV.forEach((_,i)=>{if(cvGet(i).an)n++});$('cvCt').textContent=`أجبت عن ${n} من ${CV.length}`}
+function cvFin(){
+ const R=CV.map((_,i)=>cvGet(i)),u=R.filter(r=>!r.an).length;
+ if(u&&!confirm(`لم تجب عن ${u} سؤال، وسيُحسب خاطئًا. هل تريد الإنهاء؟`))return;
+ const bs={},bf={};let tot=0;
+ CV.forEach((x,i)=>{tot+=R[i].sc;[[bs,x.s],[bf,x.k]].forEach(([o,k])=>{o[k]=o[k]||[0,0];o[k][0]+=R[i].sc;o[k][1]++})});
+ const n=CV.length,pc=Math.round(tot/n*100),wr=CV.map((x,i)=>[x,R[i]]).filter(([x,r])=>r.sc<1);
+ const vd=pc>=90?'🌟 ممتاز! أنت جاهز تمامًا للاختبار.':pc>=75?'✅ أنت جاهز تقريبًا، راجع نقاط الضعف أدناه ثم أعد المحاولة.':pc>=50?'⚠️ تحتاج إلى مراجعة قبل الاختبار، ركّز على الأضعف ثم أعد المحاولة.':'🔴 لست جاهزًا بعد. راجع القواعد والمفردات من الكتاب ثم أعد الأسئلة الخاطئة.';
+ const f1=v=>Math.round(v*10)/10,pr=o=>k=>o[k][0]/o[k][1];
+ const wS=Object.keys(bs).filter(k=>pr(bs)(k)<.75).sort((a,b)=>pr(bs)(a)-pr(bs)(b)),wF=Object.keys(bf).filter(k=>CVT[k]&&pr(bf)(k)<.75).sort((a,b)=>pr(bf)(a)-pr(bf)(b));
+ const bar=(o,L)=>Object.keys(o).map(k=>`<div class="rw"><span>${L[k]}</span><div class="bb"><i style="width:${pr(o)(k)*100}%"></i></div><b>${f1(o[k][0])}/${o[k][1]}</b></div>`).join('');
+ let h=`<div class="card"><div class="big">${f1(tot)} / ${n} (${pc}%)</div><div class="vd">${vd}</div><b>حسب المهارة</b>${bar(bs,CVS)}<b>حسب أسلوب السؤال</b>${bar(bf,CVF)}</div>`;
+ h+=`<div class="card"><b>🎯 على ماذا تركّز قبل الاختبار؟</b>`+((wS.length||wF.length)?wS.map(k=>`<p>• <b>${CVS[k]}:</b> ${RVTIP[k]}</p>`).join('')+wF.map(k=>`<p>• <b>${CVF[k]}:</b> ${CVT[k]}</p>`).join(''):`<p>جميع مهاراتك وأساليبك فوق 75%. استمر بالمراجعة السريعة وجرّب مراجعة جديدة للتأكد.</p>`)+`</div>`;
+ if(wr.length)h+=`<h3>❌ مراجعة الأخطاء (${wr.length})</h3>`+wr.map(([x,r])=>`<div class="card wr"><div class="mu">${CVS[x.s]} · ${CVF[x.k]}</div>${x.p?cvPass(x.p):''}<div class="en" style="white-space:pre-line"><b>${x.k=='or'?'ترتيب الكلمات':x.q}</b></div>${x.k=='ls'?`<div class="mu en">Audio text: ${x.say}</div>`:''}<div class="x en" style="white-space:pre-line">${x.k=='mt'?r.mine:(r.an?'إجابتك: '+r.mine+' ✗':'لم تجب عن هذا السؤال')}</div>${x.k=='mt'?'':`<div class="v en">الصحيحة: ${r.right} ✓</div>`}<p><b>الشرح:</b> ${x.e}</p></div>`).join('');
+ else h+=`<div class="card">🎉 لا توجد أخطاء! إجاباتك كلها صحيحة.</div>`;
+ window.cvW=wr.map(([x])=>x.src);
+ h+=`<p>${wr.length?`<button class="p" onclick="cvRun(cvW)">🔁 أعد الأسئلة الخاطئة فقط</button> `:''}<button onclick="cvBack()">مراجعة جديدة</button></p>`;
+ $('cvRes').innerHTML=h;$('cvExam').classList.add('hide');$('cvRes').classList.remove('hide');window.scrollTo(0,0)}
+function cvBack(){$('cvRes').classList.add('hide');$('cvExam').classList.add('hide');$('cvSetup').classList.remove('hide');window.scrollTo(0,0)}
+
+/* ===== درس This is my room (منقول من new.html) ===== */
+const RMD={
+tf:[["There is a lamp behind the sofa.",1,"في الصورة المصباح خلف الأريكة، و lamp مفرد فنستعمل There is."],
+["Jack likes watching TV.",0,"جاك يحب القراءة (reading) وليس مشاهدة التلفاز."],
+["There are four cushions on the sofa.",1,"four جمع فنستعمل There are، وعدد الوسائد أربع."],
+["The books are under the shelf.",0,"الكتب on the shelf أي على الرف وليست تحته."],
+["There is a football on the floor.",1,"الكرة على الأرض (on the floor)، و football مفرد فنستعمل There is."],
+["Jack likes reading.",1,"نعم، جاك يحب القراءة."],
+["There are two lamps in the room.",0,"يوجد مصباح واحد فقط: There is a lamp."]],
+pr:[["There is a sofa ___ the room.",["in","on","at","to"],0,"نقول in the room بمعنى داخل الغرفة."],
+["There is a lamp ___ the sofa.",["behind","under","in","on"],0,"المصباح خلف الأريكة: behind = خلف."],
+["There are some books ___ the shelf.",["on","in","at","to"],0,"الكتب على الرف: on the shelf."],
+["There are cushions ___ the sofa.",["on","next to","under","at"],0,"الوسائد فوق الأريكة: on = على، أما next to فتعني بجانب."],
+["There are cassettes ___ the stereo.",["next to","behind","in","at"],0,"الأشرطة بجانب جهاز الصوت: next to = بجانب."]],
+ia:[["___ a TV in the room.","There is","a TV مفرد فنستعمل There is."],
+["___ some books on the shelf.","There are","books جمع (some books) فنستعمل There are."],
+["___ a clock on the wall.","There is","a clock مفرد فنستعمل There is."],
+["___ four cushions on the sofa.","There are","four cushions جمع فنستعمل There are."],
+["___ a lamp behind the sofa.","There is","a lamp مفرد فنستعمل There is."],
+["___ cassettes next to the stereo.","There are","cassettes جمع فنستعمل There are."]],
+ob:[["How many cushions are on the sofa?",["2","3","4","5"],2,"في الصورة أربع وسائد (four cushions) على الأريكة."],
+["What is on the wall?",["clock","lamp","TV","football"],0,"على الجدار ساعة (a clock)."],
+["What colour does Jack like?",["red","blue","green","yellow"],0,"اللون المفضل لجاك هو الأحمر (red)."],
+["Where is the football?",["on the floor","on the table","on the sofa","behind the lamp"],0,"الكرة على الأرض: on the floor."],
+["What is next to the stereo?",["cassettes","books","cushions","a clock"],0,"بجانب جهاز الصوت أشرطة كاسيت (cassettes)."]],
+mt:[["room","غرفة"],["sofa","أريكة"],["lamp","مصباح"],["shelf","رف"],["cushion","وسادة"],["cassette","شريط كاسيت"],["stereo","جهاز صوت"],["clock","ساعة"]]};
+let rmS=0,rmT=0;
+function rmUp(){$('rmS').textContent=rmS;$('rmT').textContent=rmT}
+function rmTab(i){document.querySelectorAll('#rmL .rtabs button').forEach((b,j)=>b.classList.toggle('on',j==i));[0,1,2,3,4].forEach(j=>$('rp'+j).classList.toggle('hide',j!=i))}
+function rmQ(pn,qh,o,a,e,okm,nom,shuf){
+ rmT++;let idx=o.map((_,i)=>i);if(shuf)idx=sh(idx);
+ const oo=idx.map(i=>o[i]),aa=idx.indexOf(a),c=document.createElement('div');c.className='card';
+ c.innerHTML=`<div class="en" style="font-size:1.15rem;margin-bottom:8px">${qh}</div><div>${oo.map(t=>`<button class="ro en">${t}</button>`).join('')}</div><div class="rfb"></div>`;
+ const bs=c.querySelectorAll('.ro');
+ bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(x=>x.disabled=true);const ok=i==aa;bs[aa].classList.add('ok');if(ok)rmS++;else b.classList.add('no');
+  const f=c.querySelector('.rfb');f.className='rfb fb '+(ok?'ok':'no');f.innerHTML=`<b>${ok?okm:nom}</b><br>${e}`;rmUp()});
+ $(pn).appendChild(c)}
+function rmMatch(){
+ const p=$('rp4'),R=sh(RMD.mt.map(x=>x[1]));
+ p.innerHTML=`<div class="card"><div style="margin-bottom:10px">اضغط على الكلمة الإنجليزية ثم معناها بالعربية 🔗</div><div class="row"><div><h4>English</h4><div id="rmL1"></div></div><div><h4>العربية</h4><div id="rmR1"></div></div></div><div id="rmFb" style="margin-top:8px"></div></div>`;
+ let sl=null,sr=null,m=0;
+ const mk=(c,t,en)=>{const d=document.createElement('div');d.className='rmi'+(en?' en':'');d.textContent=t;d.dataset.ar=en?RMD.mt.find(x=>x[0]==t)[1]:t;c.appendChild(d)};
+ RMD.mt.forEach(x=>mk($('rmL1'),x[0],1));R.forEach(a=>mk($('rmR1'),a,0));
+ const chk=()=>{if(!sl||!sr)return;
+  if(sl.dataset.ar==sr.dataset.ar){[sl,sr].forEach(d=>{d.classList.remove('sel');d.classList.add('dn')});rmS++;rmT++;m++;
+   if(m==RMD.mt.length)$('rmFb').innerHTML='<div class="fb ok">أحسنت! أكملت كل المطابقات 🏆</div>';sl=sr=null}
+  else{rmT++;const a=sl,b=sr;a.classList.add('bad');b.classList.add('bad');setTimeout(()=>{a.classList.remove('bad','sel');b.classList.remove('bad','sel')},400);sl=sr=null}
+  rmUp()};
+ $('rmL1').querySelectorAll('.rmi').forEach(d=>d.onclick=()=>{if(d.classList.contains('dn'))return;sl&&sl.classList.remove('sel');sl=d;d.classList.add('sel');chk()});
+ $('rmR1').querySelectorAll('.rmi').forEach(d=>d.onclick=()=>{if(d.classList.contains('dn'))return;sr&&sr.classList.remove('sel');sr=d;d.classList.add('sel');chk()})}
+function rmBuild(){
+ rmS=0;rmT=0;[0,1,2,3].forEach(j=>$('rp'+j).innerHTML='');
+ RMD.tf.forEach(x=>rmQ('rp0',x[0],['True ✅','False ❌'],x[1]?0:1,x[2],'إجابة صحيحة! 🎉','إجابة خاطئة',0));
+ RMD.pr.forEach(x=>{const p=x[0].split('___');rmQ('rp1',`${p[0]}<b>____</b>${p[1]}`,x[1],x[2],x[3],'رائع! 🌟','إجابة خاطئة',1)});
+ RMD.ia.forEach(x=>rmQ('rp2',`<b>____</b>${x[0].split('___')[1]}`,['There is','There are'],x[1]=='There is'?0:1,x[2],'صح! 👏','خطأ',0));
+ RMD.ob.forEach(x=>rmQ('rp3',x[0],x[1],x[2],x[3],'ممتاز! 🔍','أعد النظر في الصورة',1));
+ rmMatch();rmUp()}
+$('rmTxt').textContent=RVPS.room;rmBuild();
+
+if(location.hash=="#student"){["t1","t2","t3"].forEach(i=>$(i).classList.add("hide"));document.querySelector("h1").textContent="📝 مراجعة الاختبار الشهري – الوحدة 5 و 6";tab(5)}
 </script>
 </body>
 </html>
